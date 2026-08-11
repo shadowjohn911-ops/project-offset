@@ -28,61 +28,61 @@ A visual tour of OFFSET — an investigation OS built around evidence, analysis,
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="public/assets/screenshots/screenshot001.png" alt="OFFSET Main Interface" width="100%">
+      <img src="public/assets/screenshots/screenshot001.png" alt="OFFSET Landing Page" width="100%">
       <br>
-      <strong>System Interface</strong>
+      <strong>Landing Page</strong>
     </td>
     <td align="center" width="50%">
-      <img src="public/assets/screenshots/screenshot002.png" alt="Case Files" width="100%">
+      <img src="public/assets/screenshots/screenshot002.png" alt="OFFSET Main Desktop Interface" width="100%">
+      <br>
+      <strong>Main Desktop Interface</strong>
+    </td>
+  </tr>
+
+  <tr>
+    <td align="center" width="50%">
+      <img src="public/assets/screenshots/screenshot003.png" alt="OFFSET Case Files App" width="100%">
       <br>
       <strong>Case Files</strong>
     </td>
+    <td align="center" width="50%">
+      <img src="public/assets/screenshots/screenshot004.png" alt="OFFSET Media Viewer and Messages" width="100%">
+      <br>
+      <strong>Media Viewer &amp; Messages</strong>
+    </td>
   </tr>
 
   <tr>
     <td align="center" width="50%">
-      <img src="public/assets/screenshots/screenshot003.png" alt="Media Viewer and Messages" width="100%">
-      <br>
-      <strong>Evidence &amp; Communications</strong>
-    </td>
-    <td align="center" width="50%">
-      <img src="public/assets/screenshots/screenshot004.png" alt="Network Observer and Forensics" width="100%">
+      <img src="public/assets/screenshots/screenshot005.png" alt="OFFSET Network Observer and Forensics" width="100%">
       <br>
       <strong>Network Observer &amp; Forensics</strong>
     </td>
-  </tr>
-
-  <tr>
     <td align="center" width="50%">
-      <img src="public/assets/screenshots/screenshot005.png" alt="OFFSET Terminal" width="100%">
+      <img src="public/assets/screenshots/screenshot006.png" alt="OFFSET Terminal" width="100%">
       <br>
       <strong>Terminal</strong>
     </td>
-    <td align="center" width="50%">
-      <img src="public/assets/screenshots/screenshot006.png" alt="System Settings" width="100%">
-      <br>
-      <strong>System Settings</strong>
-    </td>
   </tr>
 
   <tr>
     <td align="center" width="50%">
-      <img src="public/assets/screenshots/screenshot007.png" alt="Investigation Guide" width="100%">
+      <img src="public/assets/screenshots/screenshot007.png" alt="OFFSET Settings App" width="100%">
       <br>
-      <strong>Investigation Guide</strong>
+      <strong>Settings</strong>
     </td>
     <td align="center" width="50%">
-      <img src="public/assets/screenshots/screenshot008.png" alt="Investigation Completion Screen" width="100%">
+      <img src="public/assets/screenshots/screenshot008.png" alt="OFFSET Investigation Guide" width="100%">
       <br>
-      <strong>Investigation Complete</strong>
+      <strong>Investigation Guide</strong>
     </td>
   </tr>
 </table>
 
 <p align="center">
-  <img src="public/assets/screenshots/screenshot009.png" alt="OFFSET Credits Screen" width="50%">
+  <img src="public/assets/screenshots/screenshot009.png" alt="OFFSET Credit Screen" width="50%">
   <br>
-  <strong>OFFSET</strong>
+  <strong>Credits</strong>
 </p>
 
 <p align="center">
