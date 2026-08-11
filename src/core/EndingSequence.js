@@ -109,9 +109,18 @@ export class EndingSequence {
             if (AudioController.click) AudioController.click();
             finishReview();
         };
-        document.getElementById('btn-review-back').onclick = () => {
+
+        document.getElementById('btn-review-submit').onclick = () => {
             if (AudioController.click) AudioController.click();
-            this._showEpilogue(this.epilogueText);
+            finishReview();
+        };
+
+        document.getElementById('btn-review-skip').onclick = () => {
+            if (AudioController.click) AudioController.click();
+            this.selectedStars = 0;
+            textEl.value = '';
+            feedbackEl.value = '';
+            finishReview();
         };
     }
 
