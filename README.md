@@ -23,7 +23,74 @@ There's no separate "game view." Case Files, Forensics, the Network Observer, CC
 
 ## Screenshots
 
-> ![OFFSET Investigation OS](/assets/og/og-image.png)
+A visual tour of OFFSET — an investigation OS built around evidence, analysis, and discovery.
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="/assets/screenshots/screenshot001.png" alt="OFFSET Main Interface" width="100%">
+      <br>
+      <strong>System Interface</strong>
+    </td>
+    <td align="center" width="50%">
+      <img src="/assets/screenshots/screenshot002.png" alt="Case Files" width="100%">
+      <br>
+      <strong>Case Files</strong>
+    </td>
+  </tr>
+
+  <tr>
+    <td align="center" width="50%">
+      <img src="/assets/screenshots/screenshot003.png" alt="Media Viewer and Messages" width="100%">
+      <br>
+      <strong>Evidence &amp; Communications</strong>
+    </td>
+    <td align="center" width="50%">
+      <img src="/assets/screenshots/screenshot004.png" alt="Network Observer and Forensics" width="100%">
+      <br>
+      <strong>Network Observer &amp; Forensics</strong>
+    </td>
+  </tr>
+
+  <tr>
+    <td align="center" width="50%">
+      <img src="/assets/screenshots/screenshot005.png" alt="OFFSET Terminal" width="100%">
+      <br>
+      <strong>Terminal</strong>
+    </td>
+    <td align="center" width="50%">
+      <img src="/assets/screenshots/screenshot006.png" alt="System Settings" width="100%">
+      <br>
+      <strong>System Settings</strong>
+    </td>
+  </tr>
+
+  <tr>
+    <td align="center" width="50%">
+      <img src="/assets/screenshots/screenshot007.png" alt="Investigation Guide" width="100%">
+      <br>
+      <strong>Investigation Guide</strong>
+    </td>
+    <td align="center" width="50%">
+      <img src="/assets/screenshots/screenshot008.png" alt="Investigation Completion Screen" width="100%">
+      <br>
+      <strong>Investigation Complete</strong>
+    </td>
+  </tr>
+
+  <tr>
+    <td align="center" width="50%">
+      <img src="/assets/screenshots/screenshot009.png" alt="OFFSET Credits Screen" width="100%">
+      <br>
+      <strong>OFFSET</strong>
+    </td>
+    <td width="50%"></td>
+  </tr>
+</table>
+
+<p align="center">
+  <sub>Every interface is part of the investigation.</sub>
+</p>
 
 ## Story & Campaign Architecture
 
