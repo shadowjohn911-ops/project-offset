@@ -511,8 +511,19 @@ class OSController {
     // every later case's JSON actually has data for that array. Without
     // this, e.g. Network stays "unlocked" from case001 into case004, whose
     // case004.json has no `network` key at all, so the app opens to a
-    // silently empty screen. Gate visibility per-case on data presence too.
+    // silently empty screen. Gate visibility per-case on data presence too
+    // — but ONLY while the player is still building up their toolkit. Once
+    // every gated app has been granted by some earlier case's
+    // solution.unlocks, the full set stays visible for the rest of the
+    // campaign regardless of whether a given case actually uses it — see
+    // FULL_TOOLKIT_APPS below.
     static DATA_GATED_APPS = { cctv: 'cctv', network: 'network', map: 'map', timeline: 'timeline', archive: 'archive' };
+
+    // The complete set of apps that are ever subject to data-gating
+    // (DATA_GATED_APPS + forensics, which has its own content check below).
+    // Used to detect the point in the campaign where the player has earned
+    // every one of them — from that case onward, gating is skipped entirely.
+    static FULL_TOOLKIT_APPS = [...Object.keys(OSController.DATA_GATED_APPS ?? {}), 'forensics'];
 
     // Forensics is data-gated too, but its shape doesn't fit the simple
     // array-length check above: `forensics` is an object with four
@@ -533,9 +544,13 @@ class OSController {
     }
 
     // Cumulative app unlocks for a given case = base toolkit + every
-    // solution.unlocks entry from every case before it in campaign order,
-    // filtered to only the data-gated apps that actually have content for
-    // THIS case (see DATA_GATED_APPS / forensicsHasContent above).
+    // solution.unlocks entry from every case before it in campaign order.
+    // While the player is still earning apps, gated apps (see
+    // DATA_GATED_APPS / forensicsHasContent above) are further filtered to
+    // only ones with actual content in THIS case. Once the player has been
+    // granted every gated app by some earlier case, that filtering is
+    // skipped from then on — the full toolkit stays visible for every
+    // remaining case, used or not.
     async computeUnlockedAppsForCase(caseId) {
         const targetIndex = ALL_CASE_IDS.indexOf(caseId);
         const unlocked = new Set(BASE_UNLOCKED_APPS);
@@ -547,6 +562,14 @@ class OSController {
                 if (Array.isArray(unlocks)) unlocks.forEach(appId => unlocked.add(appId));
             });
         }
+
+        // Has every gated app already been earned from a prior case? If so,
+        // the toolkit is complete — skip content-based filtering entirely.
+        const toolkitComplete = OSController.FULL_TOOLKIT_APPS.every(appId => unlocked.has(appId));
+        if (toolkitComplete) {
+            return Array.from(unlocked);
+        }
+
         const currentCaseData = await dataLoader.loadCase(caseId);
         Object.entries(OSController.DATA_GATED_APPS).forEach(([appId, dataKey]) => {
             if (!unlocked.has(appId)) return;
