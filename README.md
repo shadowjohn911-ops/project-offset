@@ -178,6 +178,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 - Created by **Sehjal Saxena**
 
-## License
+## 📜 License & Intellectual Property
 
-OFFSET is released under a source-available license — see [LICENSE.md](LICENSE.md). Viewing, learning from, and locally modifying the code for personal use is welcome; commercial use, redistribution, and rebranding are not permitted.
+The **source code** and underlying engine of OFFSET are licensed under the [MIT License](LICENSE). You are free to use, modify, and learn from the code structure.
+
+However, all **game assets, storylines, case files, character profiles, dialogue, documents, and artwork** are proprietary and remain the exclusive intellectual property of Sehjal Saxena. You may not reuse, redistribute, or monetize the story, creative writing, or universe of OFFSET without explicit written permission.
