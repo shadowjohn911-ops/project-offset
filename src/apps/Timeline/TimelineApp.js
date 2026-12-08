@@ -112,7 +112,7 @@ export class TimelineApp extends BaseApp {
                 <div style="flex: 1; background: rgba(0,0,0,0.3); border: 1px solid var(--border-subtle); padding: 15px; border-radius: 4px; border-left: 3px solid ${dotColor}; margin-bottom: 10px;">
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
                         <span style="color: var(--text-primary); font-weight: bold; font-size: 14px;">${event.title}</span>
-                        <span style="font-size: 10px; color: var(--text-muted); text-transform: uppercase; border: 1px solid var(--border-subtle); padding: 2px 4px; border-radius: 2px;">${event.category}</span>
+                        <span style="font-size: 10px; color: var(--text-muted); text-transform: uppercase; border: 1px solid var(--border-subtle); padding: 2px 4px; border-radius: 2px;">${({access:'门禁',system:'系统',cctv:'监控',message:'消息',gps:'定位'})[event.category] || event.category}</span>
                     </div>
                     <div style="color: var(--text-secondary); font-size: 13px; line-height: 1.5;">${event.text}</div>
                     <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-subtle); font-size: 10px; color: var(--text-muted);">来源：${event.source}</div>

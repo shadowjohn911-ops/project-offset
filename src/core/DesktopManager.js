@@ -60,7 +60,7 @@ export class DesktopManager {
         
         note.innerHTML = `
             <div class="sticky-header" style="background: var(--bg-surface); padding: 4px 8px; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; cursor: move; font-weight: bold; font-size: 10px; color: var(--accent-blue);">
-                <span>📌 ${title || 'STICKY NOTE'}</span>
+                <span>📌 ${title || '便签'}</span>
                 <button class="sticky-close-btn" style="background: none; border: none; color: var(--text-secondary); cursor: pointer; font-size: 12px; font-weight: bold;">✕</button>
             </div>
             <div class="sticky-body" style="padding: 10px; white-space: pre-wrap; word-break: break-word; line-height: 1.4;">${text}</div>

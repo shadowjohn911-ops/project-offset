@@ -93,7 +93,7 @@ export class SuspectsApp extends BaseApp {
                         ${connectionsHtml || '<span style="color: var(--text-muted);">暂无已知关联。</span>'}
                     </div>
                     <div style="background: rgba(0,0,0,0.3); border-left: 3px solid ${threatColor}; padding: 15px; font-size: 13px; line-height: 1.6;">
-                        <span style="color: ${threatColor}; font-weight: bold; margin-bottom: 8px; display: block;">公开信息调查记录 // 威胁等级： ${threat}</span>
+                        <span style="color: ${threatColor}; font-weight: bold; margin-bottom: 8px; display: block;">公开信息调查记录 // 威胁等级： ${({Low:'低',None:'无',Unknown:'未知','Unknown, escalating':'未知，正在升级',High:'高',Severe:'严重',Critical:'危急',Maximum:'最高'})[threat] || threat}</span>
                         ${notes}
                     </div>
                 </div>

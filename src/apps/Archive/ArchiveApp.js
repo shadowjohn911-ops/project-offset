@@ -47,7 +47,7 @@ export class ArchiveApp extends BaseApp {
             const isActive = this.activeRecord && this.activeRecord.id === rec.id;
             const item = this._renderListItem({
                 active: isActive,
-                innerHtml: `<div style="color: ${isActive ? 'var(--accent-blue)' : 'var(--text-primary)'}; font-weight: bold; font-size: 13px;">${rec.title}</div><div style="font-size: 10px; color: var(--status-success); margin-top: 4px;">${rec.status}</div>`,
+                innerHtml: `<div style="color: ${isActive ? 'var(--accent-blue)' : 'var(--text-primary)'}; font-weight: bold; font-size: 13px;">${rec.title}</div><div style="font-size: 10px; color: var(--status-success); margin-top: 4px;">${({FILED:'已备案',REFERENCE:'参考',ARCHIVED:'已归档',RECOVERED:'已恢复'})[rec.status] || rec.status}</div>`,
                 onClick: () => {
                     this._loadRecord(rec);
                     this._renderList(data);
@@ -63,7 +63,7 @@ export class ArchiveApp extends BaseApp {
         viewport.innerHTML = `
             <div style="animation: fadeIn 0.3s ease-out; display: flex; flex-direction: column; gap: 20px; max-width: 700px;">
                 <div>
-                    <div style="font-size: 11px; color: var(--status-success); text-transform: uppercase; margin-bottom: 5px;">${rec.status} // ${rec.date}</div>
+                    <div style="font-size: 11px; color: var(--status-success); text-transform: uppercase; margin-bottom: 5px;">${({FILED:'已备案',REFERENCE:'参考',ARCHIVED:'已归档',RECOVERED:'已恢复'})[rec.status] || rec.status} // ${rec.date}</div>
                     <h2 style="color: var(--accent-blue); margin: 0 0 15px 0; font-size: 22px;">${rec.title}</h2>
                 </div>
                 <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-subtle); padding: 20px; font-size: 14px; line-height: 1.6; color: var(--text-primary);">

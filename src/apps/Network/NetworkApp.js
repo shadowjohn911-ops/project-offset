@@ -83,7 +83,7 @@ export class NetworkApp extends BaseApp {
             if (node.status === 'Encrypted') statusColor = "var(--status-warning)";
             const item = this._renderListItem({
                 active: isActive,
-                innerHtml: `<div style="color: ${isActive ? 'var(--accent-blue)' : 'var(--text-primary)'}; font-weight: bold; font-size: 13px;">${node.id}</div><div style="font-size: 10px; color: ${statusColor}; margin-top: 4px;">${node.type} // ${node.status}</div>`,
+                innerHtml: `<div style="color: ${isActive ? 'var(--accent-blue)' : 'var(--text-primary)'}; font-weight: bold; font-size: 13px;">${node.id}</div><div style="font-size: 10px; color: ${statusColor}; margin-top: 4px;">${node.type} // ${({Compromised:'已遭入侵',Malicious:'恶意',Terminated:'已终止',Encrypted:'已加密'})[node.status] || node.status}</div>`,
                 onClick: () => {
                     this._inspectNode(node, statusColor);
                     this._renderList();
@@ -101,7 +101,7 @@ export class NetworkApp extends BaseApp {
                 <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-subtle); padding: 20px; display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <span style="color: var(--accent-blue); font-size: 18px; font-weight: bold;">${node.name}</span>
-                        <span style="color: ${statusColor}; font-size: 11px; border: 1px solid ${statusColor}; padding: 2px 6px; border-radius: 2px;">${node.status.toUpperCase()}</span>
+                        <span style="color: ${statusColor}; font-size: 11px; border: 1px solid ${statusColor}; padding: 2px 6px; border-radius: 2px;">${({Compromised:'已遭入侵',Malicious:'恶意',Terminated:'已终止',Encrypted:'已加密'})[node.status] || node.status}</span>
                     </div>
                     <div style="font-size: 12px; color: var(--text-secondary);">IP 地址： <span style="color: #fff;">${node.ip}</span></div>
                     <div style="font-size: 12px; color: var(--text-secondary);">吞吐量： <span style="color: var(--accent-blue);">${node.traffic}</span></div>
