@@ -31,7 +31,7 @@ export class MapApp extends BaseApp {
             const item = this._renderListItem({
                 active: isActive,
                 borderColor: target.color,
-                innerHtml: `<div style="color: ${isActive ? target.color : 'var(--text-primary)'}; font-weight: bold; font-size: 13px;">${target.name}</div><div style="font-size: 10px; color: var(--text-secondary); margin-top: 6px;">ID: ${target.id} // STATUS: ${target.status}</div>`,
+                innerHtml: `<div style="color: ${isActive ? target.color : 'var(--text-primary)'}; font-weight: bold; font-size: 13px;">${target.name}</div><div style="font-size: 10px; color: var(--text-secondary); margin-top: 6px;">ID: ${target.id} // 状态： ${target.status}</div>`,
                 onClick: () => {
                     this._loadTarget(target);
                     this._renderList();
@@ -44,7 +44,7 @@ export class MapApp extends BaseApp {
         this.activeTarget = target;
         const detailsEl = this.element.querySelector(`#map-target-details-${this.id}`);
         let pingsList = target.pings.map(p => `<div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 4px;"><span style="color: var(--text-secondary);">${p.time}</span><span style="color: ${target.color};">${p.loc}</span></div>`).join('');
-        detailsEl.innerHTML = `<div style="color: var(--text-primary); font-size: 12px; margin-bottom: 10px;">${target.name}</div><div style="margin-bottom: 15px;">${pingsList}</div><div style="font-size: 10px; color: var(--text-muted); border-top: 1px dashed var(--border-subtle); padding-top: 8px;"><span style="color: var(--text-secondary);">NOTES:</span><br>${target.notes || 'None'}</div>`;
+        detailsEl.innerHTML = `<div style="color: var(--text-primary); font-size: 12px; margin-bottom: 10px;">${target.name}</div><div style="margin-bottom: 15px;">${pingsList}</div><div style="font-size: 10px; color: var(--text-muted); border-top: 1px dashed var(--border-subtle); padding-top: 8px;"><span style="color: var(--text-secondary);">备注：</span><br>${target.notes || '无'}</div>`;
         this._drawRoute(target);
     }
     _drawRoute(target) {

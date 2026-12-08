@@ -16,7 +16,7 @@ export class SuspectsApp extends BaseApp {
         const contentArea = this.element.querySelector('.window-content');
         if (contentArea) {
             contentArea.classList.add('app-content-area--flex');
-            const initialMessage = this.suspects.length ? 'AWAITING OSINT QUERY...' : 'NO SUSPECTS IDENTIFIED';
+            const initialMessage = this.suspects.length ? '等待公开信息查询……' : '尚未识别嫌疑人';
             const template = TemplateLoader.getSync(SUSPECTS_SHELL_TEMPLATE_PATH);
             contentArea.innerHTML = template
                 .replaceAll('{{id}}', this.id)
@@ -47,12 +47,12 @@ export class SuspectsApp extends BaseApp {
     _showDossier(suspect) {
         const dossierEl = this.element.querySelector(`#suspect-dossier-${this.id}`);
         if (!dossierEl) return;
-        const status = suspect.status || 'UNVERIFIED';
-        const occupation = suspect.occupation || suspect.role || 'UNKNOWN';
-        const threat = suspect.threat || 'UNASSESSED';
-        const notes = suspect.notes || 'No analyst notes on file for this individual.';
+        const status = suspect.status || '未验证';
+        const occupation = suspect.occupation || suspect.role || '未知';
+        const threat = suspect.threat || '未评估';
+        const notes = suspect.notes || '此人暂无分析记录。';
         const threatColor = (threat === 'Critical' || threat === 'Severe') ? 'var(--status-error)' : (threat === 'High' ? 'var(--status-warning)' : 'var(--accent-blue)');
-        const formatList = (arr) => (arr && arr.length) ? arr.map(i => `<div style="padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">&bull; ${i}</div>`).join('') : '<div style="color: var(--text-muted); font-style: italic;">None on file.</div>';
+        const formatList = (arr) => (arr && arr.length) ? arr.map(i => `<div style="padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">&bull; ${i}</div>`).join('') : '<div style="color: var(--text-muted); font-style: italic;">暂无记录。</div>';
         const connectionsHtml = (suspect.connections || []).map(connId => {
             const connPerson = this.suspects.find(s => s.id === connId);
             if (!connPerson) return '';
@@ -67,33 +67,33 @@ export class SuspectsApp extends BaseApp {
                     <div style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
                         <h2 style="margin: 0 0 10px 0; color: var(--accent-blue); text-transform: uppercase; font-size: 28px; letter-spacing: 2px;">${suspect.name}</h2>
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; font-size: 13px;">
-                            <div><span style="color: var(--text-secondary);">ID NO:</span><br>${suspect.id}</div>
-                            <div><span style="color: var(--text-secondary);">STATUS:</span><br>${status}</div>
-                            <div style="grid-column: span 2;"><span style="color: var(--text-secondary);">OCCUPATION:</span><br>${occupation}</div>
+                            <div><span style="color: var(--text-secondary);">编号：</span><br>${suspect.id}</div>
+                            <div><span style="color: var(--text-secondary);">状态：</span><br>${status}</div>
+                            <div style="grid-column: span 2;"><span style="color: var(--text-secondary);">职业：</span><br>${occupation}</div>
                         </div>
                     </div>
                 </div>
                 <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 25px;">
                     <div style="background: rgba(0,0,0,0.2); border: 1px solid var(--border-subtle); padding: 15px; font-size: 12px;">
-                        <div style="color: var(--text-secondary); margin-bottom: 10px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 5px;">KNOWN ALIASES</div>
+                        <div style="color: var(--text-secondary); margin-bottom: 10px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 5px;">已知别名</div>
                         ${formatList(suspect.aliases)}
                     </div>
                     <div style="background: rgba(0,0,0,0.2); border: 1px solid var(--border-subtle); padding: 15px; font-size: 12px;">
-                        <div style="color: var(--text-secondary); margin-bottom: 10px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 5px;">REGISTERED DEVICES</div>
+                        <div style="color: var(--text-secondary); margin-bottom: 10px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 5px;">登记设备</div>
                         ${formatList(suspect.devices)}
                     </div>
                     <div style="background: rgba(0,0,0,0.2); border: 1px solid var(--border-subtle); padding: 15px; font-size: 12px;">
-                        <div style="color: var(--text-secondary); margin-bottom: 10px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 5px;">FREQUENT LOCATIONS</div>
+                        <div style="color: var(--text-secondary); margin-bottom: 10px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 5px;">常去地点</div>
                         ${formatList(suspect.locations)}
                     </div>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 20px;">
                     <div style="font-size: 13px;">
-                        <span style="color: var(--text-secondary); display: block; margin-bottom: 8px;">RELATIONSHIPS / CONNECTIONS:</span>
-                        ${connectionsHtml || '<span style="color: var(--text-muted);">No known connections.</span>'}
+                        <span style="color: var(--text-secondary); display: block; margin-bottom: 8px;">关系与关联：</span>
+                        ${connectionsHtml || '<span style="color: var(--text-muted);">暂无已知关联。</span>'}
                     </div>
                     <div style="background: rgba(0,0,0,0.3); border-left: 3px solid ${threatColor}; padding: 15px; font-size: 13px; line-height: 1.6;">
-                        <span style="color: ${threatColor}; font-weight: bold; margin-bottom: 8px; display: block;">OSINT NOTES // THREAT: ${threat}</span>
+                        <span style="color: ${threatColor}; font-weight: bold; margin-bottom: 8px; display: block;">公开信息调查记录 // 威胁等级： ${threat}</span>
                         ${notes}
                     </div>
                 </div>

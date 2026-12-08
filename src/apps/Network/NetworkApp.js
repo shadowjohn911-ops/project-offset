@@ -22,7 +22,7 @@ export class NetworkApp extends BaseApp {
                 <div id="net-graph-${this.id}" style="position: relative; flex: 1; min-height: 300px; background-image: linear-gradient(rgba(0, 195, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 195, 255, 0.05) 1px, transparent 1px); background-size: 40px 40px;"></div>
                 ` : '';
             const inspectorMarginStyle = this.connections ? 'margin-top: 20px;' : '';
-            const inspectorInitialMessage = this.nodes.length ? 'SELECT A NETWORK NODE FROM THE SIDEBAR TO INSPECT TRAFFIC.' : 'NO LOCAL TRAFFIC DETECTED.';
+            const inspectorInitialMessage = this.nodes.length ? '从侧栏选择网络节点以检查流量。' : '未检测到本地流量。';
             const template = TemplateLoader.getSync(NETWORK_SHELL_TEMPLATE_PATH);
             contentArea.innerHTML = template
                 .replaceAll('{{id}}', this.id)
@@ -103,11 +103,11 @@ export class NetworkApp extends BaseApp {
                         <span style="color: var(--accent-blue); font-size: 18px; font-weight: bold;">${node.name}</span>
                         <span style="color: ${statusColor}; font-size: 11px; border: 1px solid ${statusColor}; padding: 2px 6px; border-radius: 2px;">${node.status.toUpperCase()}</span>
                     </div>
-                    <div style="font-size: 12px; color: var(--text-secondary);">IP ADDRESS: <span style="color: #fff;">${node.ip}</span></div>
-                    <div style="font-size: 12px; color: var(--text-secondary);">THROUGHPUT: <span style="color: var(--accent-blue);">${node.traffic}</span></div>
+                    <div style="font-size: 12px; color: var(--text-secondary);">IP 地址： <span style="color: #fff;">${node.ip}</span></div>
+                    <div style="font-size: 12px; color: var(--text-secondary);">吞吐量： <span style="color: var(--accent-blue);">${node.traffic}</span></div>
                 </div>
                 <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-subtle); padding: 20px; font-size: 13px; line-height: 1.6;">
-                    <span style="color: var(--text-secondary); display: block; margin-bottom: 8px;">NODE TELEMETRY DESCRIPTION:</span>
+                    <span style="color: var(--text-secondary); display: block; margin-bottom: 8px;">节点遥测信息：</span>
                     ${node.desc}
                 </div>
             </div>

@@ -28,20 +28,20 @@ export class TimelineApp extends BaseApp {
             contentArea.classList.add('app-content-area--flex');
             const dateRangeSection = this.hasDates ? `
                 <div style="padding: 15px; border-bottom: 1px solid var(--border-subtle);">
-                    <div style="color: var(--text-secondary); font-size: 11px; margin-bottom: 8px;">DATE RANGE</div>
+                    <div style="color: var(--text-secondary); font-size: 11px; margin-bottom: 8px;">日期范围</div>
                     <div style="display: flex; gap: 10px; align-items: center;">
                         <input type="date" id="timeline-date-start-${this.id}" value="${this.filterDateStart}" style="width: 100%; background: var(--bg-void); border: 1px solid var(--border-subtle); color: var(--text-primary); padding: 5px; font-family: var(--font-mono); outline: none;">
-                        <span style="color: var(--text-muted);">TO</span>
+                        <span style="color: var(--text-muted);">至</span>
                         <input type="date" id="timeline-date-end-${this.id}" value="${this.filterDateEnd}" style="width: 100%; background: var(--bg-void); border: 1px solid var(--border-subtle); color: var(--text-primary); padding: 5px; font-family: var(--font-mono); outline: none;">
                     </div>
                 </div>
                 ` : '';
             const filterButtons = [
-                this._createFilterBtn('all', 'All Events'),
-                this._createFilterBtn('message', 'Comms & Messages'),
-                this._createFilterBtn('cctv', 'CCTV Logs'),
-                this._createFilterBtn('access', 'Door / Access Logs'),
-                this._createFilterBtn('gps', 'GPS & Location')
+                this._createFilterBtn('all', '所有事件'),
+                this._createFilterBtn('message', '通信与消息'),
+                this._createFilterBtn('cctv', '监控记录'),
+                this._createFilterBtn('access', '门禁记录'),
+                this._createFilterBtn('gps', 'GPS 与位置')
             ].join('\n                            ');
             const template = TemplateLoader.getSync(TIMELINE_SHELL_TEMPLATE_PATH);
             contentArea.innerHTML = template
@@ -93,7 +93,7 @@ export class TimelineApp extends BaseApp {
         countEl.textContent = `${filteredEvents.length} EVENTS MATCHING CRITERIA`;
         feedEl.innerHTML = '';
         if (filteredEvents.length === 0) {
-            feedEl.innerHTML = `<div style="color: var(--text-muted); text-align: center; padding: 40px; font-style: italic;">No events found in this timeframe.</div>`;
+            feedEl.innerHTML = `<div style="color: var(--text-muted); text-align: center; padding: 40px; font-style: italic;">该时间范围内未发现事件。</div>`;
             return;
         }
         filteredEvents.forEach(event => {
@@ -115,7 +115,7 @@ export class TimelineApp extends BaseApp {
                         <span style="font-size: 10px; color: var(--text-muted); text-transform: uppercase; border: 1px solid var(--border-subtle); padding: 2px 4px; border-radius: 2px;">${event.category}</span>
                     </div>
                     <div style="color: var(--text-secondary); font-size: 13px; line-height: 1.5;">${event.text}</div>
-                    <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-subtle); font-size: 10px; color: var(--text-muted);">SOURCE: ${event.source}</div>
+                    <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-subtle); font-size: 10px; color: var(--text-muted);">来源：${event.source}</div>
                 </div>
             `;
             feedEl.appendChild(item);

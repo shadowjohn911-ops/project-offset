@@ -21,10 +21,10 @@ export class ForensicsApp extends BaseApp {
         if (contentArea) {
             contentArea.classList.add('app-content-area--reset');
             const moduleButtons = [
-                this._createModuleBtn('afis', 'AFIS // Biometrics'),
+                this._createModuleBtn('afis', 'AFIS // 生物识别'),
                 this._createModuleBtn('hash', 'MD5 // Hash Compare'),
-                this._createModuleBtn('chem', 'CHEM // Spectrogram'),
-                this._createModuleBtn('recover', 'RECOVER // Signal Reconstruction')
+                this._createModuleBtn('chem', 'CHEM // 频谱分析'),
+                this._createModuleBtn('recover', 'RECOVER // 信号重建')
             ].join('\n                            ');
             const template = TemplateLoader.getSync(FORENSICS_SHELL_TEMPLATE_PATH);
             contentArea.innerHTML = template
@@ -75,17 +75,17 @@ export class ForensicsApp extends BaseApp {
     _getAFISLayout() {
         return `
             <div style="padding: 25px; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; animation: fadeIn 0.3s ease-out;">
-                <div style="margin-bottom: 20px; color: var(--text-secondary); font-size: 13px; letter-spacing: 1px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px;">AUTOMATED FINGERPRINT IDENTIFICATION SYSTEM</div>
+                <div style="margin-bottom: 20px; color: var(--text-secondary); font-size: 13px; letter-spacing: 1px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px;">自动指纹识别系统</div>
                 <div style="display: flex; gap: 30px; flex: 1; align-items: center; justify-content: center;">
                     <div style="display: flex; flex-direction: column; align-items: center; gap: 15px;">
-                        <input type="text" id="afis-input-${this.id}" placeholder="ENTER EVID-ID" style="text-align: center; width: 160px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--accent-blue); padding: 10px; font-family: var(--font-mono); outline: none;">
+                        <input type="text" id="afis-input-${this.id}" placeholder="输入证据编号" style="text-align: center; width: 160px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--accent-blue); padding: 10px; font-family: var(--font-mono); outline: none;">
                         <div style="width: 160px; height: 180px; border: 1px solid var(--accent-blue); background: rgba(0, 195, 255, 0.05); display: flex; align-items: center; justify-content: center; position: relative;">
                             <svg viewBox="0 0 24 24" width="60" height="60" fill="none" stroke="var(--accent-blue)" stroke-width="1"><path d="M12 2a10 10 0 0 0-10 10v2a10 10 0 0 0 10 10 10 10 0 0 0 10-10v-2a10 10 0 0 0-10-10z"></path><path d="M8 12a4 4 0 0 1 8 0"></path><path d="M12 16v-4"></path></svg>
                         </div>
                     </div>
-                    <button id="afis-run-${this.id}" class="os-button" style="padding: 10px 20px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary); cursor: pointer;">INITIATE QUERY</button>
+                    <button id="afis-run-${this.id}" class="os-button" style="padding: 10px 20px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary); cursor: pointer;">开始查询</button>
                     <div style="display: flex; flex-direction: column; align-items: center; gap: 15px;">
-                        <div id="afis-result-box-${this.id}" style="width: 180px; height: 232px; border: 1px dashed var(--border-subtle); background: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; text-align: center; color: var(--text-muted); font-size: 11px; padding: 15px;">AWAITING QUERY</div>
+                        <div id="afis-result-box-${this.id}" style="width: 180px; height: 232px; border: 1px dashed var(--border-subtle); background: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; text-align: center; color: var(--text-muted); font-size: 11px; padding: 15px;">等待查询</div>
                     </div>
                 </div>
             </div>
@@ -101,7 +101,7 @@ export class ForensicsApp extends BaseApp {
             if (!val) return;
             if (typeof AudioController !== 'undefined' && AudioController.click) AudioController.click();
             runBtn.disabled = true;
-            resultBox.innerHTML = `<span style="color: var(--accent-blue); animation: blink 1s infinite;">QUERYING DB...</span>`;
+            resultBox.innerHTML = `<span style="color: var(--accent-blue); animation: blink 1s infinite;">正在查询数据库……</span>`;
             setTimeout(() => {
                 runBtn.disabled = false;
                 const caseData = stateManager.get('caseData')?.forensics?.afis || {};
@@ -109,12 +109,12 @@ export class ForensicsApp extends BaseApp {
                     if (typeof AudioController !== 'undefined' && AudioController.success) AudioController.success();
                     resultBox.style.borderColor = "var(--status-success)";
                     resultBox.style.background = "rgba(46, 204, 113, 0.1)";
-                    resultBox.innerHTML = `<div style="color: var(--status-success); font-weight: bold; margin-bottom: 10px;">MATCH FOUND</div><div style="color: #fff; font-size: 12px; margin-bottom: 5px;">${caseData[val].name}</div><div style="color: var(--text-secondary); font-size: 10px;">ID: ${caseData[val].recordId}</div>`;
+                    resultBox.innerHTML = `<div style="color: var(--status-success); font-weight: bold; margin-bottom: 10px;">匹配成功</div><div style="color: #fff; font-size: 12px; margin-bottom: 5px;">${caseData[val].name}</div><div style="color: var(--text-secondary); font-size: 10px;">ID: ${caseData[val].recordId}</div>`;
                 } else {
                     if (typeof AudioController !== 'undefined' && AudioController.error) AudioController.error();
                     resultBox.style.borderColor = "var(--status-error)";
                     resultBox.style.background = "rgba(0,0,0,0.3)";
-                    resultBox.innerHTML = `<span style="color: var(--status-error);">NO MATCH FOUND IN DATABASE.</span>`;
+                    resultBox.innerHTML = `<span style="color: var(--status-error);">数据库中未找到匹配项。</span>`;
                 }
             }, 1500);
         });
@@ -122,14 +122,14 @@ export class ForensicsApp extends BaseApp {
     _getHashLayout() {
         return `
             <div style="padding: 25px; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; animation: fadeIn 0.3s ease-out;">
-                <div style="margin-bottom: 20px; color: var(--text-secondary); font-size: 13px; letter-spacing: 1px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px;">FILE HASH INTEGRITY VERIFIER</div>
+                <div style="margin-bottom: 20px; color: var(--text-secondary); font-size: 13px; letter-spacing: 1px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px;">文件哈希完整性验证器</div>
                 <div style="display: flex; flex-direction: column; gap: 20px; max-width: 500px; margin: 0 auto; width: 100%; margin-top: 20px;">
                     <div>
-                        <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 8px;">INPUT MD5/SHA256 HASH</div>
+                        <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 8px;">输入 MD5/SHA256 哈希</div>
                         <input type="text" id="hash-input-${this.id}" placeholder="e.g., e99a18c428..." style="width: 100%; box-sizing: border-box; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--accent-blue); padding: 10px; font-family: var(--font-mono); outline: none; text-transform: lowercase;">
                     </div>
-                    <button id="hash-run-${this.id}" class="os-button" style="padding: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary); cursor: pointer;">COMPARE AGAINST REGISTRY</button>
-                    <div id="hash-result-${this.id}" style="min-height: 80px; border: 1px dashed var(--border-subtle); padding: 15px; font-size: 12px; color: var(--text-muted); background: rgba(0,0,0,0.2);">WAITING FOR INPUT...</div>
+                    <button id="hash-run-${this.id}" class="os-button" style="padding: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary); cursor: pointer;">与登记库比对</button>
+                    <div id="hash-result-${this.id}" style="min-height: 80px; border: 1px dashed var(--border-subtle); padding: 15px; font-size: 12px; color: var(--text-muted); background: rgba(0,0,0,0.2);">等待输入……</div>
                 </div>
             </div>
         `;
@@ -143,17 +143,17 @@ export class ForensicsApp extends BaseApp {
             const val = input.value.trim().toLowerCase();
             if (!val) return;
             if (typeof AudioController !== 'undefined' && AudioController.click) AudioController.click();
-            result.innerHTML = `<span style="color: var(--accent-blue);">CHECKING REGISTRY...</span>`;
+            result.innerHTML = `<span style="color: var(--accent-blue);">正在检查登记库……</span>`;
             setTimeout(() => {
                 const caseData = stateManager.get('caseData')?.forensics?.hash || {};
                 if (caseData[val]) {
                     if (typeof AudioController !== 'undefined' && AudioController.success) AudioController.success();
-                    result.innerHTML = `<span style="color: var(--status-error); font-weight: bold;">MATCH FOUND IN MALWARE REGISTRY</span><br><br>ORIGIN: ${caseData[val].origin}<br>PAYLOAD: ${caseData[val].payload}`;
+                    result.innerHTML = `<span style="color: var(--status-error); font-weight: bold;">在恶意软件库中找到匹配</span><br><br>来源： ${caseData[val].origin}<br>载荷： ${caseData[val].payload}`;
                     result.style.borderColor = "var(--status-error)";
                     if (caseData[val].resultingFlag) stateManager.unlockFlag(caseData[val].resultingFlag);
                 } else {
                     if (typeof AudioController !== 'undefined' && AudioController.error) AudioController.error();
-                    result.innerHTML = `<span style="color: var(--status-warning);">FILE HASH CLEAN. NO REGISTRY MATCH.</span>`;
+                    result.innerHTML = `<span style="color: var(--status-warning);">文件哈希未发现异常，登记库无匹配。</span>`;
                     result.style.borderColor = "var(--border-subtle)";
                 }
             }, 1000);
@@ -162,11 +162,11 @@ export class ForensicsApp extends BaseApp {
     _getChemLayout() {
         return `
             <div style="padding: 25px; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; animation: fadeIn 0.3s ease-out;">
-                <div style="margin-bottom: 20px; color: var(--text-secondary); font-size: 13px; letter-spacing: 1px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px;">MASS SPECTROMETRY ANALYSIS</div>
+                <div style="margin-bottom: 20px; color: var(--text-secondary); font-size: 13px; letter-spacing: 1px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px;">质谱分析</div>
                 <div style="display: flex; flex-direction: column; gap: 20px; flex: 1;">
                     <div style="display: flex; gap: 10px; align-items: center;">
-                        <input type="text" id="chem-input-${this.id}" placeholder="ENTER EVID-ID" style="width: 200px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--accent-blue); padding: 10px; font-family: var(--font-mono); outline: none;">
-                        <button id="chem-run-${this.id}" class="os-button" style="padding: 10px 20px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary); cursor: pointer;">ANALYZE SAMPLE</button>
+                        <input type="text" id="chem-input-${this.id}" placeholder="输入证据编号" style="width: 200px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--accent-blue); padding: 10px; font-family: var(--font-mono); outline: none;">
+                        <button id="chem-run-${this.id}" class="os-button" style="padding: 10px 20px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary); cursor: pointer;">分析样本</button>
                     </div>
                     <div style="flex: 1; border: 1px solid var(--border-subtle); background: var(--bg-surface); position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 0 20px;">
                         <div id="chem-spectrum-${this.id}" style="width: 100%; height: 100%; display: flex; align-items: flex-end; opacity: 0; transition: opacity 0.5s;">
@@ -187,11 +187,11 @@ export class ForensicsApp extends BaseApp {
     _getRecoverLayout() {
         return `
             <div style="padding: 25px; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; animation: fadeIn 0.3s ease-out;">
-                <div style="margin-bottom: 20px; color: var(--text-secondary); font-size: 13px; letter-spacing: 1px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px;">CORRUPTED SIGNAL RECONSTRUCTION</div>
+                <div style="margin-bottom: 20px; color: var(--text-secondary); font-size: 13px; letter-spacing: 1px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px;">损坏信号重建</div>
                 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-                    <input type="text" id="recover-fileid-${this.id}" placeholder="ENTER FILE-ID" style="width: 180px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--accent-blue); padding: 10px; font-family: var(--font-mono); outline: none;">
-                    <input type="text" id="recover-key-${this.id}" placeholder="ENTER RECOVERY KEY" style="width: 220px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--accent-blue); padding: 10px; font-family: var(--font-mono); outline: none;">
-                    <button id="recover-run-${this.id}" class="os-button" style="padding: 10px 20px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary); cursor: pointer;">ATTEMPT RECONSTRUCTION</button>
+                    <input type="text" id="recover-fileid-${this.id}" placeholder="输入文件编号" style="width: 180px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--accent-blue); padding: 10px; font-family: var(--font-mono); outline: none;">
+                    <input type="text" id="recover-key-${this.id}" placeholder="输入恢复密钥" style="width: 220px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--accent-blue); padding: 10px; font-family: var(--font-mono); outline: none;">
+                    <button id="recover-run-${this.id}" class="os-button" style="padding: 10px 20px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary); cursor: pointer;">尝试重建</button>
                 </div>
                 <div id="recover-output-${this.id}" style="flex: 1; margin-top: 20px; border: 1px dashed var(--border-subtle); padding: 20px; font-size: 13px; line-height: 1.7; background: rgba(0,0,0,0.2); overflow-y: auto; color: var(--text-muted);">
                     ENTER A FILE-ID TO BEGIN
@@ -214,7 +214,7 @@ export class ForensicsApp extends BaseApp {
             if (!entry) {
                 output.style.borderColor = "var(--status-error)";
                 output.style.color = "var(--text-muted)";
-                output.innerHTML = `<span style="color: var(--status-error);">NO FILE MATCHING THAT ID.</span>`;
+                output.innerHTML = `<span style="color: var(--status-error);">未找到对应编号的文件。</span>`;
                 return;
             }
             output.style.borderColor = "var(--border-subtle)";
@@ -242,12 +242,12 @@ export class ForensicsApp extends BaseApp {
             if (key === (entry.recoveryKey || '').trim().toLowerCase()) {
                 if (typeof AudioController !== 'undefined' && AudioController.success) AudioController.success();
                 output.style.borderColor = "var(--status-success)";
-                output.innerHTML = `<div style="color: var(--status-success); font-weight: bold; margin-bottom: 10px;">SIGNAL RECONSTRUCTED</div><div style="color: #fff;">${entry.recoveredContent}</div>`;
+                output.innerHTML = `<div style="color: var(--status-success); font-weight: bold; margin-bottom: 10px;">信号已重建</div><div style="color: #fff;">${entry.recoveredContent}</div>`;
                 if (entry.resultingFlag) stateManager.unlockFlag(entry.resultingFlag);
             } else {
                 if (typeof AudioController !== 'undefined' && AudioController.error) AudioController.error();
                 output.style.borderColor = "var(--status-error)";
-                output.innerHTML = `<span style="color: var(--status-error);">RECOVERY KEY REJECTED.</span><br><br><span class="forensics-corrupted-text">${entry.corruptedPreview}</span>`;
+                output.innerHTML = `<span style="color: var(--status-error);">恢复密钥被拒绝。</span><br><br><span class="forensics-corrupted-text">${entry.corruptedPreview}</span>`;
             }
         });
     }
@@ -264,18 +264,18 @@ export class ForensicsApp extends BaseApp {
             if (typeof AudioController !== 'undefined' && AudioController.click) AudioController.click();
             runBtn.disabled = true;
             spectrum.style.opacity = '0';
-            result.innerHTML = `<span style="color: var(--accent-blue);">BURNING SAMPLE... PROCESSING PEAKS...</span>`;
+            result.innerHTML = `<span style="color: var(--accent-blue);">正在处理样本及谱峰……</span>`;
             setTimeout(() => {
                 runBtn.disabled = false;
                 const caseData = stateManager.get('caseData')?.forensics?.chem || {};
                 if (caseData[val]) {
                     if (typeof AudioController !== 'undefined' && AudioController.success) AudioController.success();
                     spectrum.style.opacity = '1';
-                    result.innerHTML = `<span style="color: var(--status-warning); font-weight: bold;">COMPOUND IDENTIFIED</span><br>${caseData[val]}`;
+                    result.innerHTML = `<span style="color: var(--status-warning); font-weight: bold;">已识别化合物</span><br>${caseData[val]}`;
                     result.style.borderColor = "var(--status-warning)";
                 } else {
                     if (typeof AudioController !== 'undefined' && AudioController.error) AudioController.error();
-                    result.innerHTML = `<span style="color: var(--status-error);">SAMPLE INCONCLUSIVE OR INVALID ID.</span>`;
+                    result.innerHTML = `<span style="color: var(--status-error);">样本无法确定或编号无效。</span>`;
                     result.style.borderColor = "var(--status-error)";
                 }
             }, 1500);

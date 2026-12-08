@@ -33,7 +33,7 @@ export class CaseArchiveApp extends BaseApp {
         listEl.innerHTML = '';
 
         if (completed.length === 0) {
-            listEl.innerHTML = `<div style="color: var(--text-muted); text-align:center; padding: 40px; font-style: italic;">No investigations archived yet.</div>`;
+            listEl.innerHTML = `<div style="color: var(--text-muted); text-align:center; padding: 40px; font-style: italic;">尚无已归档的调查。</div>`;
             return;
         }
 
@@ -42,7 +42,7 @@ export class CaseArchiveApp extends BaseApp {
                 active: false,
                 innerHtml: `
                     <div style="color: var(--text-primary); font-weight: bold; font-size: 13px;">${record.title || record.id}</div>
-                    <div style="font-size: 10px; color: var(--status-success); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px;">Closed — Replay Available</div>
+                    <div style="font-size: 10px; color: var(--status-success); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px;">已结案 · 可重玩</div>
                 `,
                 onClick: () => this._replay(record.id)
             });
