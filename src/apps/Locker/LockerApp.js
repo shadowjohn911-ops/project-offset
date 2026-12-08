@@ -27,11 +27,11 @@ export class LockerApp extends BaseApp {
         if (contentArea) {
             contentArea.classList.add('app-content-area--flex-layered');
             const filterButtons = [
-                this._createFilterBtn('all', 'All Evidence'),
-                this._createFilterBtn('Document', 'Documents'),
-                this._createFilterBtn('Image', 'Media / Imagery'),
-                this._createFilterBtn('Comm', 'Intercepts'),
-                this._createFilterBtn('Physical', 'Physical Traces')
+                this._createFilterBtn('all', '全部证据'),
+                this._createFilterBtn('Document', '文档'),
+                this._createFilterBtn('Image', '媒体 / 图像'),
+                this._createFilterBtn('Comm', '截获通信'),
+                this._createFilterBtn('Physical', '物证')
             ].join('\n                            ');
             const template = TemplateLoader.getSync(LOCKER_SHELL_TEMPLATE_PATH);
             contentArea.innerHTML = template
@@ -86,7 +86,7 @@ export class LockerApp extends BaseApp {
             card.innerHTML = `
                 <div style="font-size: 10px; color: var(--accent-blue); border-bottom: 1px solid var(--border-subtle); padding-bottom: 5px; margin-bottom: 10px; font-weight: bold; display: flex; justify-content: space-between; align-items: center;">
                     <span>${ev.id}</span>
-                    <button class="pin-note-btn sys-button" style="padding: 2px 6px; font-size: 9px;" title="Pin as Sticky Note to Desktop">📌 PIN</button>
+                    <button class="pin-note-btn sys-button" style="padding: 2px 6px; font-size: 9px;" title="固定为桌面便签">📌 固定</button>
                 </div>
                 <div style="flex: 1; color: var(--text-primary); font-size: 12px; line-height: 1.5; margin-bottom: 15px;">
                     "${ev.text}"
@@ -102,7 +102,7 @@ export class LockerApp extends BaseApp {
                     e.stopPropagation();
                     if (AudioController.bookmark) AudioController.bookmark();
                     eventBus.emit('PIN_STICKY_NOTE', {
-                        title: `EVIDENCE ${ev.id}`,
+                        title: `证据 ${ev.id}`,
                         text: `"${ev.text}"\n\nSRC: ${ev.source}`
                     });
                 });

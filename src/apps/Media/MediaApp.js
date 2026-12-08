@@ -17,7 +17,7 @@ export class MediaApp extends BaseApp {
         const contentArea = this.element.querySelector('.window-content');
         if (contentArea) {
             contentArea.classList.add('app-content-area--flex');
-            const initialMessage = this.mediaFiles.length ? 'AWAITING MEDIA SELECTION' : 'NO MEDIA MOUNTED';
+            const initialMessage = this.mediaFiles.length ? '等待选择媒体' : '未加载媒体';
             const template = TemplateLoader.getSync(MEDIA_SHELL_TEMPLATE_PATH);
             contentArea.innerHTML = template
                 .replaceAll('{{id}}', this.id)
@@ -54,7 +54,7 @@ export class MediaApp extends BaseApp {
         const exifData = this.element.querySelector(`#media-exif-data-${this.id}`);
         const revealPanel = this.element.querySelector(`#media-reveal-${this.id}`);
         Array.from(stage.childNodes).forEach(node => {
-            if (node.nodeType === Node.TEXT_NODE || (node.tagName === 'SPAN' && node.textContent.includes('AWAITING'))) node.remove();
+            if (node.nodeType === Node.TEXT_NODE || (node.tagName === 'SPAN' && node.textContent.includes('等待选择媒体'))) node.remove();
         });
         const controls = ['zoom', 'bright', 'contrast'].map(id => this.element.querySelector(`#media-${id}-${this.id}`));
         controls.forEach(ctrl => { ctrl.disabled = false; ctrl.value = 1; });
@@ -68,7 +68,7 @@ export class MediaApp extends BaseApp {
                 metaHtml += `<div style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted);">${key}:</span> <span style="text-align: right; margin-left: 10px;">${value}</span></div>`;
             }
         } else {
-            metaHtml = '<div style="color: var(--text-muted);">NO METADATA RECOVERED</div>';
+            metaHtml = '<div style="color: var(--text-muted);">未发现元数据</div>';
         }
         exifData.innerHTML = metaHtml;
         exifPanel.style.display = 'block';
