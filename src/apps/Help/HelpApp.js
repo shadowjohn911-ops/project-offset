@@ -16,21 +16,21 @@ const APP_LABELS = {
 };
 
 const APP_BLURBS = {
-    'case-files': 'The official case file: incident summary, background, and any documents attached to the investigation.',
-    'messages': 'Message threads between people connected to the case — read every thread, including older ones further down.',
-    'suspects': 'Profiles for every named suspect, including how they connect to each other and to the evidence.',
-    'locker': 'Physical/digital evidence collected so far, logged automatically as you uncover it elsewhere.',
-    'media': 'Photos, images, and other media pulled from the case — inspect these closely, details are often visual.',
-    'cctv': 'Security camera footage relevant to the case, with timestamps worth cross-referencing against Timeline.',
-    'timeline': 'A chronological log of events — useful for spotting gaps or contradictions in a suspect\'s story.',
-    'map': 'Locations relevant to the investigation, plotted geographically.',
-    'forensics': 'Lab analysis results — fingerprints, samples, and other technical findings.',
-    'network': 'Network/traffic activity tied to the case, for the more technical trails.',
-    'terminal': 'A real command-line shell. Type "help" inside it for the current case\'s available commands.',
-    'notes': 'Your own scratch space — nothing here is checked or graded, it\'s just for your working theory.',
-    'archive': 'Read-only records from cases you\'ve already closed.',
-    'settings': 'Wallpaper, desktop grid, audio, and other OS preferences.',
-    'submit': 'Where you file your conclusion: the suspect this evidence points to, and the evidence that proves it.'
+    'case-files': '官方案件档案，包含事件摘要、背景及调查附件。',
+    'messages': '案件相关人员之间的通信记录，请逐条查阅，包括较早的消息。',
+    'suspects': '嫌疑人档案及其与其他人物、证据之间的关联。',
+    'locker': '已收集的实体和数字证据，发现线索时自动记录。',
+    'media': '案件照片及其他媒体，请仔细检查画面中的细节。',
+    'cctv': '案件相关的监控画面，可将时间戳与时间线交叉核对。',
+    'timeline': '按时间排序的事件记录，用于发现证词中的空白或矛盾。',
+    'map': '在地图上查看与调查有关的位置。',
+    'forensics': '实验室分析结果，包括指纹、样本和其他技术发现。',
+    'network': '案件相关的网络与流量活动，用于追查技术线索。',
+    'terminal': '模拟命令行终端。输入 help 查看当前案件可用命令。',
+    'notes': '你的个人调查草稿，不会被评分，可自由记录推理。',
+    'archive': '已结案记录，只读。',
+    'settings': '壁纸、桌面网格、音效及其他系统偏好设置。',
+    'submit': '提交调查结论：选择嫌疑人及能够证明其责任的证据。'
 };
 
 export class HelpApp extends BaseApp {
@@ -203,15 +203,15 @@ export class HelpApp extends BaseApp {
     _objectiveText(pos) {
         if (pos.stage === 'unread') {
             const next = pos.unread[0];
-            return `You have evidence available that you haven't opened yet — start with "${next.title}" in Case Files (or Messages/Media, if that's where it lives).`;
+            return `仍有尚未查阅的证据，请先在案件资料（或消息、媒体）中查看「${next.title}」。`;
         }
         if (pos.stage === 'puzzle') {
-            return `Everything currently available has been read. The next step is gated behind an action — most likely a Terminal command, or a Forensics module run against something you've already found.`;
+            return `当前可用证据均已查阅。下一步需要执行某项操作，通常是终端命令，或使用取证模块分析已有线索。`;
         }
         if (pos.stage === 'followup') {
-            return `You've solved everything currently actionable, but at least one piece of evidence is still locked. Re-check the tools relevant to this case (see below) — something you already have should point at how to reach it.`;
+            return `当前可执行的任务均已完成，但仍有证据未解锁。请重新检查本案相关工具及现有线索，寻找解锁方法。`;
         }
-        return `All visible evidence has been recovered and read. Open Submit Report and construct the causality chain: pick the suspect this evidence points to, and the single piece of evidence that proves it.`;
+        return `所有可见证据已获取并查阅。打开提交报告，梳理因果链，选择证据指向的嫌疑人及能够证明其责任的证据。`;
     }
 
     _section(title, innerHtml) {
@@ -228,23 +228,23 @@ export class HelpApp extends BaseApp {
 
         if (pos.stage === 'unread') {
             const next = pos.unread[0];
-            tiers.push(`You've got unread evidence sitting in your apps. Open "${next.title}" before looking for anything new.`);
+            tiers.push(`应用中还有未读证据，请先打开「${next.title}」，再寻找新线索。`);
             tiers.push(`先查阅案件资料，再检查消息和媒体；未读线索通常能帮助推进调查。`);
-            tiers.push(`Specifically: "${next.title}"${pos.unread.length > 1 ? ` (and ${pos.unread.length - 1} more waiting)` : ''}.`);
+            tiers.push(`具体线索：「${next.title}」${pos.unread.length > 1 ? `（另有 ${pos.unread.length - 1} 项待查阅）` : ''}。`);
         } else if (pos.stage === 'puzzle') {
             const puzzle = pos.unsolvedPuzzles[0];
             const cmd = puzzle?.triggerCommand || '';
             const verb = cmd.split(' ')[0] || 'a command';
-            tiers.push(`Re-read what you already have. Something in it points toward the Terminal, or a specific Forensics module.`);
-            tiers.push(`The Terminal is relevant here. Try a "${verb}" style command against something you've already found.`);
+            tiers.push(`重新查阅现有线索，其中可能包含终端或某个取证模块的使用提示。`);
+            tiers.push(`此处需要使用终端。尝试对已发现的线索执行「${verb}」类命令。`);
             tiers.push(cmd
                 ? `确切命令： <code style="background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 3px;">${cmd}</code>`
-                : `If you're stuck, open Case Files and re-check each document's linked references — one of them is the key.`);
+                : `遇到困难时，重新查阅案件资料中各文档的关联线索，其中一项是关键。`);
         } else if (pos.stage === 'followup') {
             const target = pos.locked[0];
-            tiers.push(`"${target.title}" is still locked. Something you already hold names the tool or key that reaches it.`);
-            tiers.push(`Check every unlocked app for anything still marked unread or unexamined — the trigger for this one isn't in the Terminal's puzzle list.`);
-            tiers.push(`Look specifically at Forensics and any media with a brightness/zoom-style reveal — "${target.title}" is gated behind one of those, not a command.`);
+            tiers.push(`「${target.title}」仍未解锁。已有线索中包含所需工具或密钥。`);
+            tiers.push(`检查所有已解锁应用中的未读或未分析内容，这项证据的触发条件不在终端谜题列表内。`);
+            tiers.push(`重点检查取证实验室及需要调整亮度或缩放才能发现线索的媒体。「${target.title}」需要通过此类操作解锁，而非终端命令。`);
         } else {
             tiers.push(`所有证据均已解锁并查阅，可以提交报告。`);
             tiers.push(`打开提交报告，选择证据指向的嫌疑人。`);
@@ -261,7 +261,7 @@ export class HelpApp extends BaseApp {
             return `
                 <div style="border: 1px solid var(--status-warning); padding: 14px; background: rgba(255,180,0,0.06);">
                     <div style="color: var(--text-primary); margin-bottom: 12px; line-height:1.6;">
-                        This will reveal the complete solution path for this case, including the suspect and the exact evidence to submit. Are you sure?
+                        这将揭示本案完整解法，包括嫌疑人和需要提交的确切证据。确定继续吗？
                     </div>
                     <div style="display:flex; gap: 10px;">
                         <button class="os-button" id="btn-tutorial-yes-${this.id}">是，显示答案</button>
@@ -274,9 +274,9 @@ export class HelpApp extends BaseApp {
         if (!this._tutorialRevealed) {
             return `
                 <div style="color: var(--text-secondary); line-height:1.7; margin-bottom: 12px;">
-                    Every hint above stops short of the answer. This section doesn't — it lays out the full solve, step by step, including the culprit.
+                    上方提示不会直接揭晓答案，但本节会逐步展示完整解法，包括责任人。
                 </div>
-                <button class="os-button" id="btn-tutorial-open-${this.id}">Reveal Full Tutorial</button>
+                <button class="os-button" id="btn-tutorial-open-${this.id}">显示完整解法</button>
             `;
         }
 
@@ -319,16 +319,16 @@ export class HelpApp extends BaseApp {
         const culprit = suspects.find(s => s.id === (solution?.culpritId));
 
         const evidenceSteps = evidence.map((e, i) => `
-            <li style="margin-bottom:6px;"><strong>${e.title}</strong>${e.requiredFlag ? ` <span style="color: var(--text-muted); font-size:11px;">(unlocks on flag: ${e.requiredFlag})</span>` : ''}</li>
+            <li style="margin-bottom:6px;"><strong>${e.title}</strong>${e.requiredFlag ? ` <span style="color: var(--text-muted); font-size:11px;">(解锁条件： ${e.requiredFlag})</span>` : ''}</li>
         `).join('');
 
         const puzzleSteps = puzzles.length
-            ? puzzles.map(p => `<li style="margin-bottom:6px;">Terminal: <code style="background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 3px;">${p.triggerCommand}</code></li>`).join('')
-            : `<li style="color: var(--text-muted);">No Terminal puzzle in this case — progression is driven entirely by Forensics/media reveals.</li>`;
+            ? puzzles.map(p => `<li style="margin-bottom:6px;">终端：<code style="background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 3px;">${p.triggerCommand}</code></li>`).join('')
+            : `<li style="color: var(--text-muted);">本案没有终端谜题，需通过取证或媒体线索推进。</li>`;
 
         const recoverEntries = Object.entries(caseData.forensics?.recover || {});
         const recoverSteps = recoverEntries.length
-            ? recoverEntries.map(([fileId, v]) => `<li style="margin-bottom:6px;">Forensics &gt; RECOVER: file-ID <code>${fileId}</code>, key <code>${v.recoveryKey}</code></li>`).join('')
+            ? recoverEntries.map(([fileId, v]) => `<li style="margin-bottom:6px;">取证实验室 &gt; RECOVER：文件编号 <code>${fileId}</code>, 密钥 <code>${v.recoveryKey}</code></li>`).join('')
             : '';
 
         const evidenceIdList = Array.isArray(solution?.evidenceIds) ? solution.evidenceIds : [solution?.evidenceId].filter(Boolean);
@@ -339,23 +339,23 @@ export class HelpApp extends BaseApp {
 
         return `
             <div style="border: 1px solid var(--status-success); padding: 14px; background: rgba(46,204,113,0.05);">
-                <div style="font-size:11px; text-transform:uppercase; letter-spacing:1px; color: var(--status-success); margin-bottom:10px;">Full Solution Path</div>
+                <div style="font-size:11px; text-transform:uppercase; letter-spacing:1px; color: var(--status-success); margin-bottom:10px;">完整解题步骤</div>
 
-                <div style="color: var(--text-secondary); font-size:12px; text-transform:uppercase; letter-spacing:0.5px; margin: 10px 0 4px;">1. Evidence, in unlock order</div>
+                <div style="color: var(--text-secondary); font-size:12px; text-transform:uppercase; letter-spacing:0.5px; margin: 10px 0 4px;">1. 证据（按解锁顺序）</div>
                 <ul style="margin:0; padding-left:18px; line-height:1.6; color: var(--text-primary);">${evidenceSteps}</ul>
 
-                <div style="color: var(--text-secondary); font-size:12px; text-transform:uppercase; letter-spacing:0.5px; margin: 14px 0 4px;">2. Terminal command(s)</div>
+                <div style="color: var(--text-secondary); font-size:12px; text-transform:uppercase; letter-spacing:0.5px; margin: 14px 0 4px;">2. 终端命令</div>
                 <ul style="margin:0; padding-left:18px; line-height:1.6; color: var(--text-primary);">${puzzleSteps}</ul>
 
                 ${recoverSteps ? `
-                <div style="color: var(--text-secondary); font-size:12px; text-transform:uppercase; letter-spacing:0.5px; margin: 14px 0 4px;">3. Forensics</div>
+                <div style="color: var(--text-secondary); font-size:12px; text-transform:uppercase; letter-spacing:0.5px; margin: 14px 0 4px;">3. 取证分析</div>
                 <ul style="margin:0; padding-left:18px; line-height:1.6; color: var(--text-primary);">${recoverSteps}</ul>
                 ` : ''}
 
-                <div style="color: var(--text-secondary); font-size:12px; text-transform:uppercase; letter-spacing:0.5px; margin: 14px 0 4px;">${recoverSteps ? '4' : '3'}. Submit Report</div>
+                <div style="color: var(--text-secondary); font-size:12px; text-transform:uppercase; letter-spacing:0.5px; margin: 14px 0 4px;">${recoverSteps ? '4' : '3'}. 提交报告</div>
                 <div style="color: var(--text-primary); line-height:1.6;">
-                    Suspect: <strong>${culprit ? culprit.name : (solution?.culpritId || '—')}</strong><br>
-                    Evidence: <strong>${solutionEvidenceTitles.join(', ') || '—'}</strong>
+                    嫌疑人：<strong>${culprit ? culprit.name : (solution?.culpritId || '—')}</strong><br>
+                    证据：<strong>${solutionEvidenceTitles.join(', ') || '—'}</strong>
                 </div>
             </div>
         `;
@@ -371,55 +371,39 @@ export class HelpApp extends BaseApp {
         `).join('');
 
         body.innerHTML = `
-            <div style="color: var(--accent-blue); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px;">System Guide</div>
-            <h2 style="margin: 0 0 20px 0; color: var(--text-primary); font-size: 20px;">Getting Around OFFSET</h2>
+            <div style="color: var(--accent-blue); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px;">系统指南</div>
+            <h2 style="margin: 0 0 20px 0; color: var(--text-primary); font-size: 20px;">OFFSET 操作指南</h2>
 
-            ${this._section('Windows', `
+            ${this._section('窗口操作', `
                 <div style="line-height:1.7; color: var(--text-secondary);">
-                    Drag a window by its title bar to move it. Drag any edge or corner to resize it —
-                    the minimize button sends it to the taskbar, the maximize button fills the workspace
-                    (click again to restore), and the close button ends the session for that app.
-                    Click any window to bring it to the front.
+                    拖动标题栏移动窗口，拖动边缘或角落调整大小。最小化后窗口进入任务栏；最大化后填满工作区，再点击可恢复；关闭按钮结束该应用会话。点击任意窗口将其置于前台。
                 </div>
             `)}
 
-            ${this._section('Desktop & Taskbar', `
+            ${this._section('桌面与任务栏', `
                 <div style="line-height:1.7; color: var(--text-secondary);">
-                    Each app you've unlocked gets an icon on the desktop — double-click (or single-click,
-                    depending on your Settings) to launch it. Icons can be dragged to any free grid cell;
-                    right-click the desktop for more options (sort, arrange, wallpaper, appearance).
-                    Anything currently open or minimized shows up as a running icon in the taskbar at the
-                    bottom — click it to bring that window back.
+                    每个已解锁应用均有桌面图标，双击（或根据设置单击）即可启动。图标可拖动到空闲网格；右键桌面可排序、排列、更换壁纸或外观。运行中和最小化的应用会显示在任务栏，点击可恢复窗口。
                 </div>
             `)}
 
-            ${this._section('Notifications & Progress', `
+            ${this._section('通知与进度', `
                 <div style="line-height:1.7; color: var(--text-secondary);">
-                    New evidence, unlocked apps, and other events raise a notification in the tray —
-                    click the bell icon in the taskbar to review your history. The Archive (top corner)
-                    holds every case you've already closed, and Campaign Archive unlocks once you've
-                    finished all cases.
+                    新证据、应用解锁等事件会产生通知，点击任务栏铃铛可查看历史通知。档案保存已结案记录；完成全部案件后解锁战役档案。
                 </div>
             `)}
 
-            ${this._section('Applications', appRows)}
+            ${this._section('应用程序', appRows)}
 
-            ${this._section('Terminal Basics', `
+            ${this._section('终端基础', `
                 <div style="line-height:1.7; color: var(--text-secondary);">
-                    The Terminal is a real shell, not a puzzle-only prop — type <code style="background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 3px;">help</code>
-                    inside it any time for the commands available in the current case. Command syntax and
-                    file names are usually surfaced elsewhere in the case first (Messages, Case Files,
-                    Notes) — the Terminal is where you act on what you've already found, not where you
-                    start looking.
+                    终端是可交互的模拟命令行，而不仅是谜题界面。输入 <code style="background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 3px;">help</code>
+                    随时查看当前案件的可用命令。命令格式及文件名通常先出现在消息、案件资料或笔记中。终端用于处理已发现的线索，而不是盲目搜索。
                 </div>
             `)}
 
-            ${this._section('Stuck on a case?', `
+            ${this._section('案件调查遇到困难？', `
                 <div style="line-height:1.7; color: var(--text-secondary);">
-                    Switch to the <strong style="color: var(--text-primary);">Case Guide</strong> tab above —
-                    it tracks your current objective, which evidence is unlocked vs. still locked, offers
-                    progressive hints tailored to exactly where you are in the case, and has a Full Tutorial
-                    section if you want the complete solution path.
+                    切换至上方<strong style="color: var(--text-primary);">案件指南</strong>选项卡，查看当前目标、证据解锁状态及分级提示。如需完整解法，可打开完整教程。
                 </div>
             `)}
         `;
