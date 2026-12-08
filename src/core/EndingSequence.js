@@ -17,7 +17,7 @@ export class EndingSequence {
         start({ epilogueText, onComplete } = {}) {
         this.onComplete = onComplete;
 
-        this.epilogueText = epilogueText || 'Operation complete. Thank you, Operator.';
+        this.epilogueText = epilogueText || '调查任务已完成，感谢你，调查员。';
         this.rootEl.classList.remove('hidden');
         this.rootEl.classList.add('fade-in');
         this._showEpilogue(this.epilogueText);
@@ -105,22 +105,18 @@ export class EndingSequence {
             this._showCredits();
         };
 
-        document.getElementById('btn-review-skip').onclick = () => {
+        const nextButton = document.getElementById('btn-review-skip');
+        const submitButton = document.getElementById('btn-review-submit');
+        const backButton = document.getElementById('btn-review-back');
+        const submitReview = () => {
             if (AudioController.click) AudioController.click();
             finishReview();
         };
-
-        document.getElementById('btn-review-submit').onclick = () => {
+        if (nextButton) nextButton.onclick = submitReview;
+        if (submitButton) submitButton.onclick = submitReview;
+        if (backButton) backButton.onclick = () => {
             if (AudioController.click) AudioController.click();
-            finishReview();
-        };
-
-        document.getElementById('btn-review-skip').onclick = () => {
-            if (AudioController.click) AudioController.click();
-            this.selectedStars = 0;
-            textEl.value = '';
-            feedbackEl.value = '';
-            finishReview();
+            this._showEpilogue(this.epilogueText);
         };
     }
 

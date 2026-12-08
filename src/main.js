@@ -364,7 +364,7 @@ class OSController {
             eventBus.emit('CASE_LOAD_FAILED', { caseId });
             NotificationManager.push({
                 title: '案件数据不可用',
-                body: 'Could not load investigation data. Try refreshing.',
+                body: '无法加载调查数据，请尝试刷新。',
                 kind: 'error',
             });
         }
@@ -636,7 +636,7 @@ class OSController {
                 eventBus.emit('CASE_LOAD_FAILED', { caseId });
                 NotificationManager.push({
                     title: '案件数据不可用',
-                    body: 'Could not load investigation data. Try refreshing.',
+                    body: '无法加载调查数据，请尝试刷新。',
                     kind: 'error',
                 });
             }
@@ -696,7 +696,7 @@ class OSController {
                 if (!helpOpen) {
                     NotificationManager.push({
                         title: '遇到困难？',
-                        body: 'The Investigation Guide can help — top right corner.',
+                        body: '可在右上角打开调查指南寻求帮助。',
                         kind: 'system'
                     });
                 }
@@ -824,8 +824,8 @@ class OSController {
         document.addEventListener('fullscreenchange', () => {
             const isFullscreen = !!document.fullscreenElement;
             btn.classList.toggle('is-active', isFullscreen);
-            btn.setAttribute('aria-label', isFullscreen ? 'Exit Fullscreen' : 'Toggle Fullscreen');
-            btn.setAttribute('data-tooltip', isFullscreen ? 'Exit Fullscreen' : 'Fullscreen');
+            btn.setAttribute('aria-label', isFullscreen ? '退出全屏' : '切换全屏');
+            btn.setAttribute('data-tooltip', isFullscreen ? '退出全屏' : '全屏');
         });
     }
     toggleSystemStatusPopover(anchorEl) {
@@ -876,8 +876,8 @@ class OSController {
             const history = NotificationManager.getHistory();
             if (!history.length) {
                 panel.innerHTML = `
-                    <div class="notification-panel-header"><span>NOTIFICATIONS</span></div>
-                    <div class="notification-panel-empty">No notifications</div>
+                    <div class="notification-panel-header"><span>通知</span></div>
+                    <div class="notification-panel-empty">暂无通知</div>
                 `;
                 return;
             }
@@ -890,8 +890,8 @@ class OSController {
             `).join('');
             panel.innerHTML = `
                 <div class="notification-panel-header">
-                    <span>NOTIFICATIONS</span>
-                    <button class="notification-panel-clear" id="notification-panel-clear">CLEAR</button>
+                    <span>通知</span>
+                    <button class="notification-panel-clear" id="notification-panel-clear">清除</button>
                 </div>
                 <div class="notification-panel-list">${items}</div>
             `;

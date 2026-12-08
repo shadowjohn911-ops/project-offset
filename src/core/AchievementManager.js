@@ -6,26 +6,26 @@ import { NotificationManager } from './NotificationManager.js';
 export const ACHIEVEMENTS = [
     {
         id: 'FLAWLESS_CONVICTION',
-        title: 'Flawless Conviction',
-        desc: 'Solve a case without opening the Help App for hints.',
+        title: '完美结案',
+        desc: '不打开调查指南即可解决案件。',
         icon: '🎯'
     },
     {
         id: 'CODEBREAKER',
-        title: 'Codebreaker',
-        desc: 'Successfully decrypt 3 terminal file payloads.',
+        title: '密码破译者',
+        desc: '成功解密三个终端文件载荷。',
         icon: '💻'
     },
     {
         id: 'SPEEDY_OPERATOR',
-        title: 'Speedy Operator',
-        desc: 'Solve any case in under 5 minutes of active play.',
+        title: '高效调查员',
+        desc: '在五分钟有效游戏时间内解决任一案件。',
         icon: '⚡'
     },
     {
         id: 'MASTER_ANALYST',
-        title: 'Master Analyst',
-        desc: 'Complete all 10 cases in the investigation campaign.',
+        title: '首席分析员',
+        desc: '完成全部十个调查案件。',
         icon: '🏆'
     }
 ];
@@ -82,7 +82,7 @@ export class AchievementManager {
         const badge = ACHIEVEMENTS.find(a => a.id === achievementId);
         if (badge) {
             NotificationManager.push({
-                title: 'ACHIEVEMENT UNLOCKED',
+                title: '成就已解锁',
                 body: `${badge.icon} ${badge.title}: ${badge.desc}`,
                 kind: 'success'
             });
