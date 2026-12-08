@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, localization/zh-cn-ui]
+    branches: [main]
 permissions:
   contents: read
 concurrency:
@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   acceptance:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -20,6 +20,10 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - name: Record dependency audit
+        run: npm audit --json > npm-audit.json || true
+      - name: Print audit summary
+        run: node -e "const a=require('./npm-audit.json'); console.log(JSON.stringify(a.metadata?.vulnerabilities)); for(const [name,v] of Object.entries(a.vulnerabilities||{})){ if(['high','critical'].includes(v.severity)) console.log(name,v.severity,JSON.stringify(v.fixAvailable)); }"
       - run: npm test
       - run: npm run build
       - run: npm install --no-save --package-lock=false playwright@1.56.1

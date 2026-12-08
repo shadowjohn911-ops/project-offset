@@ -8,11 +8,11 @@ import { TemplateLoader } from '../../services/TemplateLoader.js';
 const HELP_SHELL_TEMPLATE_PATH = 'src/apps/Help/HelpApp.html';
 
 const APP_LABELS = {
-    'case-files': 'Case Files', 'messages': 'Messages', 'suspects': 'Suspects',
-    'locker': 'Evidence Locker', 'media': 'Media Viewer', 'cctv': 'CCTV',
-    'timeline': 'Timeline Analysis', 'map': 'Investigation Map', 'forensics': 'Forensics Lab',
-    'network': 'Network Observer', 'terminal': 'System Terminal', 'notes': 'Notes',
-    'archive': 'Archive', 'settings': 'Settings', 'submit': 'Submit Report'
+    'case-files': '案件资料', 'messages': '消息', 'suspects': '嫌疑人',
+    'locker': '证据库', 'media': '媒体查看器', 'cctv': '监控录像',
+    'timeline': '时间线分析', 'map': '调查地图', 'forensics': '取证实验室',
+    'network': '网络观察器', 'terminal': '系统终端', 'notes': '调查笔记',
+    'archive': '档案', 'settings': '设置', 'submit': '提交报告'
 };
 
 const APP_BLURBS = {
@@ -92,7 +92,7 @@ export class HelpApp extends BaseApp {
     _caseNumberLabel(caseId) {
         const m = /case0*(\d+)/i.exec(caseId || '');
         const num = m ? m[1].padStart(3, '0') : '???';
-        return `CASE ${num}`;
+        return `案件 ${num}`;
     }
 
     _hintLevel() {
@@ -152,7 +152,7 @@ export class HelpApp extends BaseApp {
         const caseData = stateManager.get('caseData');
 
         if (!caseData) {
-            body.innerHTML = `<div style="color: var(--text-muted);">No active investigation loaded.</div>`;
+            body.innerHTML = `<div style="color: var(--text-muted);">尚未加载调查任务。</div>`;
             return;
         }
 
@@ -165,26 +165,26 @@ export class HelpApp extends BaseApp {
             <div style="color: var(--accent-blue); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px;">${this._caseNumberLabel(caseData.id)}</div>
             <h2 style="margin: 0 0 20px 0; color: var(--text-primary); font-size: 20px;">${caseData.title || caseData.id}</h2>
 
-            ${this._section('Next Objective', this._objectiveText(pos))}
+            ${this._section('下一步目标', this._objectiveText(pos))}
 
-            ${this._section('Evidence — Unlocked', pos.unlocked.length
-                ? `<ul style="margin:0; padding-left: 18px; line-height:1.7;">${pos.unlocked.map(e => `<li>${e.title}${pos.seen.includes(e.id) ? '' : ' <span style="font-size:10px; color: var(--accent-blue); text-transform:uppercase; letter-spacing:0.5px;">· not yet opened</span>'}</li>`).join('')}</ul>`
-                : `<div style="color: var(--text-muted); font-style: italic;">Nothing unlocked yet.</div>`)}
+            ${this._section('已解锁证据', pos.unlocked.length
+                ? `<ul style="margin:0; padding-left: 18px; line-height:1.7;">${pos.unlocked.map(e => `<li>${e.title}${pos.seen.includes(e.id) ? '' : ' <span style="font-size:10px; color: var(--accent-blue); text-transform:uppercase; letter-spacing:0.5px;">· 尚未查阅</span>'}</li>`).join('')}</ul>`
+                : `<div style="color: var(--text-muted); font-style: italic;">尚无已解锁证据。</div>`)}
 
-            ${this._section('Evidence — Still Locked', pos.locked.length
+            ${this._section('待解锁证据', pos.locked.length
                 ? `<ul style="margin:0; padding-left: 18px; line-height:1.7; color: var(--text-secondary);">${pos.locked.map(e => `<li>${e.title}</li>`).join('')}</ul>`
-                : `<div style="color: var(--status-success);">All known evidence for this case is unlocked.</div>`)}
+                : `<div style="color: var(--status-success);">本案已知证据均已解锁。</div>`)}
 
-            ${this._section('Hints', `
+            ${this._section('提示', `
                 <div style="line-height:1.7; color: var(--text-secondary);">${hints.text}</div>
                 ${hints.canReveal
-                    ? `<button class="os-button" id="btn-reveal-hint-${this.id}" style="margin-top: 12px;">Reveal Next Hint (${hintLevel}/3)</button>`
-                    : `<div style="margin-top:10px; font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">All hints revealed for this stage.</div>`}
+                    ? `<button class="os-button" id="btn-reveal-hint-${this.id}" style="margin-top: 12px;">显示下一条提示 (${hintLevel}/3)</button>`
+                    : `<div style="margin-top:10px; font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">本阶段提示已全部显示。</div>`}
             `)}
 
-            ${this._section('Full Tutorial', this._renderTutorialSection(caseData, pos))}
+            ${this._section('完整教程', this._renderTutorialSection(caseData, pos))}
 
-            ${beats.onSubmitSuccess ? this._section('Important Observations', `<div style="color: var(--text-muted); font-style: italic;">${beats.onSubmitSuccess}</div>`) : ''}
+            ${beats.onSubmitSuccess ? this._section('重要发现', `<div style="color: var(--text-muted); font-style: italic;">${beats.onSubmitSuccess}</div>`) : ''}
         `;
 
         const revealBtn = body.querySelector(`#btn-reveal-hint-${this.id}`);
@@ -229,7 +229,7 @@ export class HelpApp extends BaseApp {
         if (pos.stage === 'unread') {
             const next = pos.unread[0];
             tiers.push(`You've got unread evidence sitting in your apps. Open "${next.title}" before looking for anything new.`);
-            tiers.push(`Check Case Files first, then Messages and Media — unread items are usually what unblocks the next step.`);
+            tiers.push(`先查阅案件资料，再检查消息和媒体；未读线索通常能帮助推进调查。`);
             tiers.push(`Specifically: "${next.title}"${pos.unread.length > 1 ? ` (and ${pos.unread.length - 1} more waiting)` : ''}.`);
         } else if (pos.stage === 'puzzle') {
             const puzzle = pos.unsolvedPuzzles[0];
@@ -238,7 +238,7 @@ export class HelpApp extends BaseApp {
             tiers.push(`Re-read what you already have. Something in it points toward the Terminal, or a specific Forensics module.`);
             tiers.push(`The Terminal is relevant here. Try a "${verb}" style command against something you've already found.`);
             tiers.push(cmd
-                ? `Exact command: <code style="background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 3px;">${cmd}</code>`
+                ? `确切命令： <code style="background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 3px;">${cmd}</code>`
                 : `If you're stuck, open Case Files and re-check each document's linked references — one of them is the key.`);
         } else if (pos.stage === 'followup') {
             const target = pos.locked[0];
@@ -246,12 +246,12 @@ export class HelpApp extends BaseApp {
             tiers.push(`Check every unlocked app for anything still marked unread or unexamined — the trigger for this one isn't in the Terminal's puzzle list.`);
             tiers.push(`Look specifically at Forensics and any media with a brightness/zoom-style reveal — "${target.title}" is gated behind one of those, not a command.`);
         } else {
-            tiers.push(`Everything is unlocked and read. You're ready to file this one.`);
-            tiers.push(`Open Submit Report: pick the suspect the evidence points to.`);
-            tiers.push(`Pair that suspect with the single piece of evidence that actually proves it — not just the most recent thing you found.`);
+            tiers.push(`所有证据均已解锁并查阅，可以提交报告。`);
+            tiers.push(`打开提交报告，选择证据指向的嫌疑人。`);
+            tiers.push(`选择真正能够证明该嫌疑人责任的证据，而不只是最近发现的线索。`);
         }
 
-        const text = tiers.slice(0, Math.max(level, 0) + 1).map((t, i) => `<div style="margin-bottom: 8px;"><strong style="color: var(--accent-blue);">Hint ${i + 1}:</strong> ${t}</div>`).join('');
+        const text = tiers.slice(0, Math.max(level, 0) + 1).map((t, i) => `<div style="margin-bottom: 8px;"><strong style="color: var(--accent-blue);">提示 ${i + 1}：</strong> ${t}</div>`).join('');
         return { text, canReveal: level < tiers.length - 1 };
     }
 
@@ -264,8 +264,8 @@ export class HelpApp extends BaseApp {
                         This will reveal the complete solution path for this case, including the suspect and the exact evidence to submit. Are you sure?
                     </div>
                     <div style="display:flex; gap: 10px;">
-                        <button class="os-button" id="btn-tutorial-yes-${this.id}">Yes, reveal it</button>
-                        <button class="os-button" id="btn-tutorial-no-${this.id}">No, go back</button>
+                        <button class="os-button" id="btn-tutorial-yes-${this.id}">是，显示答案</button>
+                        <button class="os-button" id="btn-tutorial-no-${this.id}">否，返回</button>
                     </div>
                 </div>
             `;
