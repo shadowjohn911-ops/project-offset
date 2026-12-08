@@ -17,7 +17,7 @@ export class MediaApp extends BaseApp {
         const contentArea = this.element.querySelector('.window-content');
         if (contentArea) {
             contentArea.classList.add('app-content-area--flex');
-            const initialMessage = this.mediaFiles.length ? 'AWAITING MEDIA SELECTION' : 'NO MEDIA MOUNTED';
+            const initialMessage = this.mediaFiles.length ? '等待选择媒体' : '未加载媒体';
             const template = TemplateLoader.getSync(MEDIA_SHELL_TEMPLATE_PATH);
             contentArea.innerHTML = template
                 .replaceAll('{{id}}', this.id)
@@ -35,7 +35,7 @@ export class MediaApp extends BaseApp {
             const item = document.createElement('div');
             const isActive = this.activeMedia && this.activeMedia.id === file.id;
             item.style.cssText = `padding: 12px; margin-bottom: 5px; border-left: 3px solid ${isActive ? 'var(--accent-blue)' : 'transparent'}; cursor: pointer; background: ${isActive ? 'rgba(0,0,0,0.4)' : 'rgba(0,0,0,0.2)'}; transition: all 0.2s;`;
-            item.innerHTML = `<div style="color: ${isActive ? 'var(--accent-blue)' : 'var(--text-primary)'}; font-weight: 500; font-size: 13px; word-break: break-all;">${file.name}</div><div style="font-size: 10px; color: var(--text-secondary); margin-top: 6px; text-transform: uppercase; border: 1px solid var(--border-subtle); display: inline-block; padding: 2px 4px; border-radius: 2px;">${file.type}</div>`;
+            item.innerHTML = `<div style="color: ${isActive ? 'var(--accent-blue)' : 'var(--text-primary)'}; font-weight: 500; font-size: 13px; word-break: break-all;">${file.name}</div><div style="font-size: 10px; color: var(--text-secondary); margin-top: 6px; text-transform: uppercase; border: 1px solid var(--border-subtle); display: inline-block; padding: 2px 4px; border-radius: 2px;">${({IMAGE:'图片',VIDEO:'视频',AUDIO:'音频'})[file.type] || file.type}</div>`;
             item.addEventListener('mouseenter', () => { if (!isActive) item.style.borderLeft = '3px solid var(--border-subtle)'; });
             item.addEventListener('mouseleave', () => { if (!isActive) item.style.borderLeft = '3px solid transparent'; });
             item.addEventListener('click', () => {
@@ -54,7 +54,7 @@ export class MediaApp extends BaseApp {
         const exifData = this.element.querySelector(`#media-exif-data-${this.id}`);
         const revealPanel = this.element.querySelector(`#media-reveal-${this.id}`);
         Array.from(stage.childNodes).forEach(node => {
-            if (node.nodeType === Node.TEXT_NODE || (node.tagName === 'SPAN' && node.textContent.includes('AWAITING'))) node.remove();
+            if (node.nodeType === Node.TEXT_NODE || (node.tagName === 'SPAN' && node.textContent.includes('等待选择媒体'))) node.remove();
         });
         const controls = ['zoom', 'bright', 'contrast'].map(id => this.element.querySelector(`#media-${id}-${this.id}`));
         controls.forEach(ctrl => { ctrl.disabled = false; ctrl.value = 1; });
@@ -65,10 +65,10 @@ export class MediaApp extends BaseApp {
         let metaHtml = '';
         if (file.metadata) {
             for (const [key, value] of Object.entries(file.metadata)) {
-                metaHtml += `<div style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted);">${key}:</span> <span style="text-align: right; margin-left: 10px;">${value}</span></div>`;
+                metaHtml += `<div style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted);">${({Device:'设备',Location:'地点',Resolution:'分辨率',Exposure:'曝光',Note:'备注',Date:'日期',Time:'时间'})[key] || key}：</span> <span style="text-align: right; margin-left: 10px;">${value}</span></div>`;
             }
         } else {
-            metaHtml = '<div style="color: var(--text-muted);">NO METADATA RECOVERED</div>';
+            metaHtml = '<div style="color: var(--text-muted);">未发现元数据</div>';
         }
         exifData.innerHTML = metaHtml;
         exifPanel.style.display = 'block';

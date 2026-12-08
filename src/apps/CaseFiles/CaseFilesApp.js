@@ -24,12 +24,12 @@ export class CaseFilesApp extends BaseApp {
             contentArea.classList.add('app-content-area--flex');
             const template = TemplateLoader.getSync(CASE_FILES_TEMPLATE_PATH);
             const crossCaseSection = this.showCrossCaseArchive
-                ? `<div class="cfl-s3" style="margin-top:16px;">PRIOR CASE ARCHIVE</div><div class="cfl-s4" id="case-files-crosscase-list-${this.id}"></div>`
+                ? `<div class="cfl-s3" style="margin-top:16px;">既往案件档案</div><div class="cfl-s4" id="case-files-crosscase-list-${this.id}"></div>`
                 : '';
             contentArea.innerHTML = template
                 .replaceAll('{{id}}', this.id)
                 .replace('{{crossCaseSection}}', crossCaseSection)
-                .replace('{{initialMessage}}', 'Select a document to begin reading.');
+                .replace('{{initialMessage}}', '请选择一份文档开始阅读。');
 
             this._loadCategories();
             this._bindCaseEvents();
@@ -104,7 +104,7 @@ export class CaseFilesApp extends BaseApp {
             item.innerHTML = `<span class="icon">${locked ? '🔒' : '📄'}</span> ${doc.title}`;
 
             if (locked) {
-                item.title = 'Still classified — keep investigating to unlock this file.';
+                item.title = '仍属机密，请继续调查以解锁此文件。';
             } else {
                 item.addEventListener('click', () => {
                     this.element.querySelectorAll('.case-files-item').forEach(i => i.classList.remove('active'));
@@ -126,7 +126,7 @@ export class CaseFilesApp extends BaseApp {
         readerEl.innerHTML = `
             <div style="animation: fadeIn 0.3s ease-out; max-width: 800px; margin: 0 auto;">
                 <h2 style="color: var(--accent-blue); text-transform: uppercase; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px; margin-top: 0; letter-spacing: 1px;">${doc.title}</h2>
-                <div style="color: var(--text-secondary); margin-bottom: 25px; font-size: 12px; font-weight: bold;">CLASSIFICATION: <span style="color: var(--status-error);">RESTRICTED</span></div>
+                <div style="color: var(--text-secondary); margin-bottom: 25px; font-size: 12px; font-weight: bold;">保密等级： <span style="color: var(--status-error);">受限</span></div>
                 <div style="color: var(--text-primary); text-align: justify; font-size: 14px;">${doc.content}</div>
             </div>
         `;
@@ -155,7 +155,7 @@ export class CaseFilesApp extends BaseApp {
                         source: `Case Files: ${this.activeDocId}`,
                         type: evidenceType
                     });
-                    this._spawnTooltip(e.clientX, e.clientY, "BOOKMARKED TO LOCKER");
+                    this._spawnTooltip(e.clientX, e.clientY, "已收藏至证据库");
                 }
             });
         });

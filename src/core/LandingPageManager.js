@@ -62,10 +62,10 @@ export class LandingPageManager {
         if (this.continueBtn) this.continueBtn.classList.toggle('hidden', !hasSave);
         if (this.continueCaptionEl) {
             this.continueCaptionEl.classList.toggle('hidden', !hasSave);
-            this.continueCaptionEl.textContent = hasSave && operatorName ? `Resume as ${operatorName}` : '';
+            this.continueCaptionEl.textContent = hasSave && operatorName ? `以 ${operatorName} 的身份继续` : '';
         }
-        this.playBtn.textContent = hasSave ? 'NEW GAME' : 'PLAY';
-        this.playBtn.setAttribute('aria-label', hasSave ? 'New Game' : 'Play');
+        this.playBtn.textContent = hasSave ? '新游戏' : '开始游戏';
+        this.playBtn.setAttribute('aria-label', hasSave ? '新游戏' : '开始游戏');
         this.playBtn.classList.toggle('landing-btn-secondary', hasSave);
     }
 
@@ -105,7 +105,7 @@ export class LandingPageManager {
         if (this.playBtn.disabled) return;
 
         if (this._resumable) {
-            const ok = window.confirm('Start a new investigation? Your current progress will be permanently overwritten.');
+            const ok = window.confirm('开始新的调查？当前进度将被永久覆盖。');
             if (!ok) return;
         }
         this.playBtn.disabled = true;
@@ -138,7 +138,7 @@ export class LandingPageManager {
             const buttons = this.root.querySelector('.landing-buttons');
             const note = document.createElement('p');
             note.className = 'landing-quit-note';
-            note.textContent = 'You can close this tab now.';
+            note.textContent = '现在可以关闭此标签页。';
             (buttons || this.root).appendChild(note);
             this.quitBtn.disabled = true;
         }, 150);

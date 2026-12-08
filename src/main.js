@@ -122,12 +122,12 @@ const ICON_GLYPHS = {
 };
 
 const APP_LABELS = {
-    'case-files': 'Case Files', 'messages': 'Messages', 'suspects': 'Suspects',
-    'locker': 'Locker', 'media': 'Media Viewer', 'cctv': 'CCTV',
-    'timeline': 'Timeline', 'map': 'Investigation Map', 'forensics': 'Forensics',
-    'network': 'Network Observer', 'terminal': 'Terminal', 'notes': 'Notes',
-    'archive': 'Archive', 'settings': 'Settings', 'submit': 'Submit Report',
-    'help': 'Investigation Guide'
+    'case-files': '案件资料', 'messages': '消息', 'suspects': '嫌疑人',
+    'locker': '证据库', 'media': '媒体查看器', 'cctv': '监控录像',
+    'timeline': '时间线', 'map': '调查地图', 'forensics': '取证实验室',
+    'network': '网络观察器', 'terminal': '系统终端', 'notes': '调查笔记',
+    'archive': '档案', 'settings': '设置', 'submit': '提交报告',
+    'help': '调查指南'
 };
 
 const DESKTOP_ICON_ORDER = [
@@ -363,8 +363,8 @@ class OSController {
         if (!loadedCase) {
             eventBus.emit('CASE_LOAD_FAILED', { caseId });
             NotificationManager.push({
-                title: 'Case Data Unavailable',
-                body: 'Could not load investigation data. Try refreshing.',
+                title: '案件数据不可用',
+                body: '无法加载调查数据，请尝试刷新。',
                 kind: 'error',
             });
         }
@@ -393,7 +393,7 @@ class OSController {
                 evidence.push(data);
                 stateManager.set('collected_evidence', evidence);
                 if (AudioController.bookmark) AudioController.bookmark();
-                NotificationManager.push({ title: 'Evidence Bookmarked', body: data.title || data.id, kind: 'evidence' });
+                NotificationManager.push({ title: '已收藏证据', body: data.title || data.id, kind: 'evidence' });
             }
         });
 
@@ -408,7 +408,7 @@ class OSController {
 
         eventBus.on('CASE_SOLVED', ({ caseId } = {}) => {
             if (AudioController.caseComplete) AudioController.caseComplete();
-            NotificationManager.push({ title: 'Case Completed', body: 'Investigation report accepted.', kind: 'success' });
+            NotificationManager.push({ title: '案件已完成', body: '调查报告已受理。', kind: 'success' });
 
             const id = caseId || stateManager.get('currentCase');
             if (id) {
@@ -429,7 +429,7 @@ class OSController {
 
         eventBus.on('FLAG_UNLOCKED', (flag) => {
             if (flag === 'NEW_EVIDENCE') {
-                NotificationManager.push({ title: 'New Evidence Added', kind: 'evidence' });
+                NotificationManager.push({ title: '已添加新证据', kind: 'evidence' });
                 if (this.desktopManager) this.desktopManager.setBadge('case-files', true);
             }
 
@@ -441,7 +441,7 @@ class OSController {
 
         document.getElementById('btn-app-settings')?.addEventListener('click', () => {
             if (!this.windowManager.activeApps.has('settings')) {
-                const app = new SettingsApp('settings', 'OS Settings', 500, 400, this.windowManager);
+                const app = new SettingsApp('settings', '系统设置', 500, 400, this.windowManager);
                 this.windowManager.activeApps.set('settings', app);
                 app.open();
             } else this.windowManager.activeApps.get('settings').open();
@@ -455,7 +455,7 @@ class OSController {
 
     launchSubmitApp() {
         if (!this.windowManager.activeApps.has('submit')) {
-            const app = new SubmitApp('submit', 'Submit Report', 500, 450, this.windowManager);
+            const app = new SubmitApp('submit', '提交报告', 500, 450, this.windowManager);
             this.windowManager.activeApps.set('submit', app);
             app.open();
         } else this.windowManager.activeApps.get('submit').open();
@@ -635,8 +635,8 @@ class OSController {
             if (!loadedCase) {
                 eventBus.emit('CASE_LOAD_FAILED', { caseId });
                 NotificationManager.push({
-                    title: 'Case Data Unavailable',
-                    body: 'Could not load investigation data. Try refreshing.',
+                    title: '案件数据不可用',
+                    body: '无法加载调查数据，请尝试刷新。',
                     kind: 'error',
                 });
             }
@@ -658,7 +658,7 @@ class OSController {
             helpBtn.addEventListener('click', () => {
                 if (AudioController.click) AudioController.click();
                 if (!this.windowManager.activeApps.has('help')) {
-                    const app = new HelpApp('help', 'Investigation Guide', 480, 560, this.windowManager);
+                    const app = new HelpApp('help', '调查指南', 480, 560, this.windowManager);
                     this.windowManager.activeApps.set('help', app);
                     app.open();
                 } else this.windowManager.activeApps.get('help').open();
@@ -670,7 +670,7 @@ class OSController {
             archiveBtn.addEventListener('click', () => {
                 if (AudioController.click) AudioController.click();
                 if (!this.windowManager.activeApps.has('case-archive')) {
-                    const app = new CaseArchiveApp('case-archive', 'Campaign Archive', 560, 480, this.windowManager);
+                    const app = new CaseArchiveApp('case-archive', '战役档案', 560, 480, this.windowManager);
                     this.windowManager.activeApps.set('case-archive', app);
                     app.open();
                 } else this.windowManager.activeApps.get('case-archive').open();
@@ -695,8 +695,8 @@ class OSController {
                 const helpOpen = this.windowManager.activeApps.get('help')?.isOpen;
                 if (!helpOpen) {
                     NotificationManager.push({
-                        title: 'Stuck?',
-                        body: 'The Investigation Guide can help — top right corner.',
+                        title: '遇到困难？',
+                        body: '可在右上角打开调查指南寻求帮助。',
                         kind: 'system'
                     });
                 }
@@ -824,8 +824,8 @@ class OSController {
         document.addEventListener('fullscreenchange', () => {
             const isFullscreen = !!document.fullscreenElement;
             btn.classList.toggle('is-active', isFullscreen);
-            btn.setAttribute('aria-label', isFullscreen ? 'Exit Fullscreen' : 'Toggle Fullscreen');
-            btn.setAttribute('data-tooltip', isFullscreen ? 'Exit Fullscreen' : 'Fullscreen');
+            btn.setAttribute('aria-label', isFullscreen ? '退出全屏' : '切换全屏');
+            btn.setAttribute('data-tooltip', isFullscreen ? '退出全屏' : '全屏');
         });
     }
     toggleSystemStatusPopover(anchorEl) {
@@ -876,8 +876,8 @@ class OSController {
             const history = NotificationManager.getHistory();
             if (!history.length) {
                 panel.innerHTML = `
-                    <div class="notification-panel-header"><span>NOTIFICATIONS</span></div>
-                    <div class="notification-panel-empty">No notifications</div>
+                    <div class="notification-panel-header"><span>通知</span></div>
+                    <div class="notification-panel-empty">暂无通知</div>
                 `;
                 return;
             }
@@ -890,8 +890,8 @@ class OSController {
             `).join('');
             panel.innerHTML = `
                 <div class="notification-panel-header">
-                    <span>NOTIFICATIONS</span>
-                    <button class="notification-panel-clear" id="notification-panel-clear">CLEAR</button>
+                    <span>通知</span>
+                    <button class="notification-panel-clear" id="notification-panel-clear">清除</button>
                 </div>
                 <div class="notification-panel-list">${items}</div>
             `;

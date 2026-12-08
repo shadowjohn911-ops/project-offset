@@ -15,7 +15,7 @@
 
     /* Typography */
     --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
+    --font-mono: 'JetBrains Mono', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', monospace;
 
     /* Motion Easing */
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);

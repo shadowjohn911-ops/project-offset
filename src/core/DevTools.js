@@ -24,9 +24,9 @@ const CORNER_BUTTON_APP_IDS = {
 };
 
 const AUDIO_TESTS = [
-    ['Hover', 'hover'], ['Click', 'click'], ['Window Open', 'windowOpen'],
-    ['Window Close', 'windowClose'], ['Notification', 'notify'],
-    ['Success', 'success'], ['Error', 'error'], ['Case Complete', 'caseComplete'],
+    ['悬停', 'hover'], ['点击', 'click'], ['打开窗口', 'windowOpen'],
+    ['关闭窗口', 'windowClose'], ['通知', 'notify'],
+    ['成功', 'success'], ['错误', 'error'], ['案件完成', 'caseComplete'],
 ];
 
 const LOG_KINDS = ['log', 'warn', 'error'];
@@ -186,9 +186,9 @@ export class DevTools {
     _sectionCaseNav() {
         return `
             <details class="dev-tools-section" open>
-                <summary class="dev-tools-label">Jump to case</summary>
+                <summary class="dev-tools-label">跳转案件</summary>
                 <div class="dev-tools-case-grid" id="dev-tools-case-grid"></div>
-                <button class="dev-tools-btn" id="dev-tools-jump-ending" style="margin-top:6px;">Jump to Ending Sequence</button>
+                <button class="dev-tools-btn" id="dev-tools-jump-ending" style="margin-top:6px;">跳转结局</button>
             </details>
         `;
     }
@@ -230,7 +230,7 @@ export class DevTools {
     _sectionFirebaseDetail() {
         return `
             <details class="dev-tools-section">
-                <summary class="dev-tools-label">Firebase Detail</summary>
+                <summary class="dev-tools-label">Firebase 详情</summary>
                 <div id="dev-tools-fb-detail" class="dev-tools-kv"></div>
             </details>
         `;
@@ -245,9 +245,9 @@ export class DevTools {
         const btn = this.panelEl.querySelector('#dev-tools-fb-indicator');
         if (!btn) return;
         const status = FirebaseSync.getStatus();
-        let dot = '🔴', label = 'Firebase Offline';
-        if (status.initState === 'connecting') { dot = '🟡'; label = 'Connecting…'; }
-        else if (status.dbConnected) { dot = '🟢'; label = 'Firebase Online'; }
+        let dot = '🔴', label = 'Firebase 离线';
+        if (status.initState === 'connecting') { dot = '🟡'; label = '正在连接……'; }
+        else if (status.dbConnected) { dot = '🟢'; label = 'Firebase 在线'; }
         btn.textContent = `${dot} ${label}`;
         this._updateFirebaseDetail();
     }
@@ -258,13 +258,13 @@ export class DevTools {
         if (!el) return;
         const s = FirebaseSync.getStatus();
         const rows = [
-            ['Init state', s.initState],
-            ['Authenticated', s.authenticated ? 'yes' : 'no'],
-            ['DB connected', s.dbConnected ? 'yes' : 'no'],
-            ['Network', navigator.onLine ? 'online' : 'offline'],
-            ['Latency', s.latencyMs != null ? `${s.latencyMs}ms` : '—'],
-            ['Operator', s.operator || '—'],
-            ['Errors', String(s.errors.length)],
+            ['初始化状态', s.initState],
+            ['已认证', s.authenticated ? '是' : '否'],
+            ['数据库已连接', s.dbConnected ? '是' : '否'],
+            ['网络', navigator.onLine ? '在线' : '离线'],
+            ['延迟', s.latencyMs != null ? `${s.latencyMs}ms` : '—'],
+            ['调查员', s.operator || '—'],
+            ['错误', String(s.errors.length)],
         ];
         el.innerHTML = rows.map(([k, v]) => `<div class="dev-tools-kv-row"><span>${k}</span><span>${v}</span></div>`).join('');
     }
@@ -276,12 +276,12 @@ export class DevTools {
     _sectionSaveTools() {
         return `
             <details class="dev-tools-section">
-                <summary class="dev-tools-label">Save Tools</summary>
-                <button class="dev-tools-btn dev-tools-btn-danger" id="dev-tools-reset-save">Reset Save</button>
-                <button class="dev-tools-btn" id="dev-tools-export-save">Export Save</button>
-                <button class="dev-tools-btn" id="dev-tools-import-save">Import Save</button>
-                <button class="dev-tools-btn" id="dev-tools-view-save">View Save JSON</button>
-                <button class="dev-tools-btn dev-tools-btn-danger" id="dev-tools-clear-cache">Clear Local Storage</button>
+                <summary class="dev-tools-label">存档工具</summary>
+                <button class="dev-tools-btn dev-tools-btn-danger" id="dev-tools-reset-save">重置存档</button>
+                <button class="dev-tools-btn" id="dev-tools-export-save">导出存档</button>
+                <button class="dev-tools-btn" id="dev-tools-import-save">导入存档</button>
+                <button class="dev-tools-btn" id="dev-tools-view-save">查看存档 JSON</button>
+                <button class="dev-tools-btn dev-tools-btn-danger" id="dev-tools-clear-cache">清除本地存储</button>
                 <textarea id="dev-tools-save-output" class="dev-tools-textarea hidden" readonly></textarea>
                 <input type="file" id="dev-tools-import-input" accept="application/json" class="hidden">
             </details>
@@ -291,7 +291,7 @@ export class DevTools {
     _bindSaveTools() {
         const panel = this.panelEl;
         panel.querySelector('#dev-tools-reset-save').addEventListener('click', () => {
-            if (!confirm('Reset the current save? This cannot be undone.')) return;
+            if (!confirm('重置当前存档？此操作不可撤销。')) return;
             SaveManager.wipeSave();
             window.location.reload();
         });
@@ -321,12 +321,12 @@ export class DevTools {
                 localStorage.setItem('offset_save_data', JSON.stringify(parsed));
                 window.location.reload();
             } catch (err) {
-                alert('Invalid save file: ' + err.message);
+                alert('无效存档文件：' + err.message);
             }
             e.target.value = '';
         });
         panel.querySelector('#dev-tools-clear-cache').addEventListener('click', () => {
-            if (!confirm('Clear ALL local storage for this site and reload? This is broader than Reset Save.')) return;
+            if (!confirm('清除本站全部本地存储并重新加载？影响范围大于重置存档。')) return;
             localStorage.clear();
             window.location.reload();
         });
@@ -335,10 +335,10 @@ export class DevTools {
     _sectionPlayerTools() {
         return `
             <details class="dev-tools-section">
-                <summary class="dev-tools-label">Player Tools — Operator</summary>
-                <div class="dev-tools-kv-row"><span>Name</span><span id="dev-tools-operator-name"></span></div>
-                <button class="dev-tools-btn" id="dev-tools-change-name">Change Name</button>
-                <button class="dev-tools-btn dev-tools-btn-danger" id="dev-tools-reset-registration">Reset Registration</button>
+                <summary class="dev-tools-label">玩家工具——调查员</summary>
+                <div class="dev-tools-kv-row"><span>姓名</span><span id="dev-tools-operator-name"></span></div>
+                <button class="dev-tools-btn" id="dev-tools-change-name">更改姓名</button>
+                <button class="dev-tools-btn dev-tools-btn-danger" id="dev-tools-reset-registration">重置注册</button>
             </details>
         `;
     }
@@ -346,19 +346,19 @@ export class DevTools {
     _bindPlayerTools() {
         const panel = this.panelEl;
         const nameEl = panel.querySelector('#dev-tools-operator-name');
-        nameEl.textContent = stateManager.get('operator_name') || '(unregistered)';
+        nameEl.textContent = stateManager.get('operator_name') || '（未注册）';
 
         panel.querySelector('#dev-tools-change-name').addEventListener('click', () => {
             const current = stateManager.get('operator_name') || '';
-            const next = prompt('Operator name:', current);
+            const next = prompt('调查员姓名：', current);
             if (next === null) return;
             stateManager.set('operator_name', next.trim());
-            nameEl.textContent = next.trim() || '(unregistered)';
+            nameEl.textContent = next.trim() || '（未注册）';
         });
         panel.querySelector('#dev-tools-reset-registration').addEventListener('click', () => {
-            if (!confirm('Clear operator_name? The next boot will show the registration screen again.')) return;
+            if (!confirm('清除调查员姓名？下次启动将重新显示注册界面。')) return;
             stateManager.set('operator_name', '');
-            nameEl.textContent = '(unregistered)';
+            nameEl.textContent = '（未注册）';
         });
     }
 
@@ -369,16 +369,16 @@ export class DevTools {
     _sectionStoryTools() {
         return `
             <details class="dev-tools-section">
-                <summary class="dev-tools-label">Story Tools</summary>
-                <button class="dev-tools-btn" id="dev-tools-unlock-apps">Unlock all apps</button>
-                <button class="dev-tools-btn" id="dev-tools-lock-apps">Lock all apps</button>
-                <button class="dev-tools-btn" id="dev-tools-reveal-evidence">Reveal all evidence</button>
-                <button class="dev-tools-btn" id="dev-tools-hide-evidence">Hide all evidence</button>
-                <button class="dev-tools-btn" id="dev-tools-complete-case">Complete current case</button>
-                <button class="dev-tools-btn dev-tools-btn-danger" id="dev-tools-fail-case">Fail current case</button>
-                <button class="dev-tools-btn" id="dev-tools-reset-current-case">Reset current case</button>
-                <button class="dev-tools-btn" id="dev-tools-unlock-all-cases">Unlock all cases</button>
-                <button class="dev-tools-btn dev-tools-btn-danger" id="dev-tools-reset-campaign">Reset entire campaign</button>
+                <summary class="dev-tools-label">剧情工具</summary>
+                <button class="dev-tools-btn" id="dev-tools-unlock-apps">解锁全部应用</button>
+                <button class="dev-tools-btn" id="dev-tools-lock-apps">锁定全部应用</button>
+                <button class="dev-tools-btn" id="dev-tools-reveal-evidence">显示全部证据</button>
+                <button class="dev-tools-btn" id="dev-tools-hide-evidence">隐藏全部证据</button>
+                <button class="dev-tools-btn" id="dev-tools-complete-case">完成当前案件</button>
+                <button class="dev-tools-btn dev-tools-btn-danger" id="dev-tools-fail-case">标记当前案件失败</button>
+                <button class="dev-tools-btn" id="dev-tools-reset-current-case">重置当前案件</button>
+                <button class="dev-tools-btn" id="dev-tools-unlock-all-cases">解锁全部案件</button>
+                <button class="dev-tools-btn dev-tools-btn-danger" id="dev-tools-reset-campaign">重置全部调查</button>
             </details>
         `;
     }
@@ -400,7 +400,7 @@ export class DevTools {
             this._refreshOpenContentWindows();
         });
         panel.querySelector('#dev-tools-lock-apps').addEventListener('click', () => {
-            if (!confirm('Lock all apps? Open windows for now-locked apps stay open until closed.')) return;
+            if (!confirm('锁定全部应用？已打开的窗口将在手动关闭前保持打开。')) return;
             stateManager.set('unlocked_apps', []);
         });
         panel.querySelector('#dev-tools-reveal-evidence').addEventListener('click', () => {
@@ -416,7 +416,7 @@ export class DevTools {
             this._refreshOpenContentWindows();
         });
         panel.querySelector('#dev-tools-hide-evidence').addEventListener('click', () => {
-            if (!confirm('Clear all unlocked flags for this case? This hides all gated evidence again.')) return;
+            if (!confirm('清除本案全部解锁标记？所有受限证据将再次隐藏。')) return;
             stateManager.set('unlockedFlags', []);
             this._refreshOpenContentWindows();
         });
@@ -425,7 +425,7 @@ export class DevTools {
             eventBus.emit('CASE_SOLVED', { caseId: current });
         });
         panel.querySelector('#dev-tools-fail-case').addEventListener('click', () => {
-            NotificationManager.push({ title: 'Case Failed (simulated)', body: 'Dev Tools QA trigger.', kind: 'error' });
+            NotificationManager.push({ title: '案件失败（模拟）', body: '开发者工具测试触发。', kind: 'error' });
             eventBus.emit('CASE_FAILED', { caseId: stateManager.get('currentCase') });
         });
         panel.querySelector('#dev-tools-reset-current-case').addEventListener('click', () => {
@@ -450,7 +450,7 @@ export class DevTools {
             if (this.os.refreshCaseArchiveVisibility) this.os.refreshCaseArchiveVisibility();
         });
         panel.querySelector('#dev-tools-reset-campaign').addEventListener('click', () => {
-            if (!confirm('Reset the ENTIRE campaign? This wipes all progression back to Case 001.')) return;
+            if (!confirm('重置全部调查？所有进度将清除并返回案件 001。')) return;
             stateManager.set('collected_evidence', []);
             stateManager.set('notification_history', []);
             stateManager.set('seen_desktop_icons', []);
@@ -465,10 +465,10 @@ export class DevTools {
     _sectionAppTesting() {
         return `
             <details class="dev-tools-section">
-                <summary class="dev-tools-label">App Testing</summary>
+                <summary class="dev-tools-label">应用测试</summary>
                 <div class="dev-tools-case-grid" id="dev-tools-app-grid"></div>
-                <button class="dev-tools-btn" id="dev-tools-open-all-apps" style="margin-top:6px;">Open every app</button>
-                <button class="dev-tools-btn dev-tools-btn-danger" id="dev-tools-close-all-apps">Close every app</button>
+                <button class="dev-tools-btn" id="dev-tools-open-all-apps" style="margin-top:6px;">打开全部应用</button>
+                <button class="dev-tools-btn dev-tools-btn-danger" id="dev-tools-close-all-apps">关闭全部应用</button>
             </details>
         `;
     }
@@ -507,7 +507,7 @@ export class DevTools {
     _sectionNotificationTesting() {
         return `
             <details class="dev-tools-section">
-                <summary class="dev-tools-label">Notification Testing</summary>
+                <summary class="dev-tools-label">通知测试</summary>
                 <div class="dev-tools-case-grid" id="dev-tools-notif-grid"></div>
             </details>
         `;
@@ -515,12 +515,12 @@ export class DevTools {
 
     _bindNotificationTesting() {
         const grid = this.panelEl.querySelector('#dev-tools-notif-grid');
-        [['Success', 'success'], ['Warning', 'warning'], ['Error', 'error'], ['Info', 'info']].forEach(([label, kind]) => {
+        [['成功', 'success'], ['警告', 'warning'], ['错误', 'error'], ['信息', 'info']].forEach(([label, kind]) => {
             const btn = document.createElement('button');
             btn.className = 'dev-tools-btn dev-tools-case-btn';
             btn.textContent = label;
             btn.addEventListener('click', () => {
-                NotificationManager.push({ title: `${label} Notification`, body: 'Dev Tools test trigger.', kind });
+                NotificationManager.push({ title: `${label}通知`, body: '开发者工具测试触发。', kind });
             });
             grid.appendChild(btn);
         });
@@ -529,7 +529,7 @@ export class DevTools {
     _sectionAudioTesting() {
         return `
             <details class="dev-tools-section">
-                <summary class="dev-tools-label">Audio Testing</summary>
+                <summary class="dev-tools-label">音频测试</summary>
                 <div class="dev-tools-case-grid" id="dev-tools-audio-grid"></div>
             </details>
         `;
@@ -552,7 +552,7 @@ export class DevTools {
     _sectionWallpaperTesting() {
         return `
             <details class="dev-tools-section">
-                <summary class="dev-tools-label">Wallpaper Testing</summary>
+                <summary class="dev-tools-label">壁纸测试</summary>
                 <div class="dev-tools-case-grid" id="dev-tools-wallpaper-grid"></div>
             </details>
         `;
@@ -573,7 +573,7 @@ export class DevTools {
     _sectionPerformance() {
         return `
             <details class="dev-tools-section">
-                <summary class="dev-tools-label">Performance</summary>
+                <summary class="dev-tools-label">性能</summary>
                 <div id="dev-tools-perf" class="dev-tools-kv"></div>
             </details>
         `;
@@ -587,7 +587,7 @@ export class DevTools {
 
         const mem = performance.memory
             ? `${(performance.memory.usedJSHeapSize / 1048576).toFixed(1)} MB`
-            : 'n/a (Chrome only)';
+            : '不可用（仅 Chrome）';
         let listenerCount = 0;
         eventBus.listeners.forEach(cbs => { listenerCount += cbs.length; });
         let saveSize = '—';
@@ -598,11 +598,11 @@ export class DevTools {
 
         const rows = [
             ['FPS', this._fps],
-            ['Memory', mem],
-            ['Current case', stateManager.get('currentCase') || '—'],
-            ['Current operator', stateManager.get('operator_name') || '(unregistered)'],
-            ['Unlocked apps', (stateManager.get('unlocked_apps') || []).length],
-            ['Window count', this.os.windowManager.activeApps.size],
+            ['内存', mem],
+            ['当前案件', stateManager.get('currentCase') || '—'],
+            ['当前调查员', stateManager.get('operator_name') || '（未注册）'],
+            ['已解锁应用', (stateManager.get('unlocked_apps') || []).length],
+            ['窗口数量', this.os.windowManager.activeApps.size],
             ['Active listeners', listenerCount],
             ['Save size', saveSize],
         ];
@@ -616,7 +616,7 @@ export class DevTools {
     _sectionEventBus() {
         return `
             <details class="dev-tools-section">
-                <summary class="dev-tools-label">Event Bus — last 100</summary>
+                <summary class="dev-tools-label">事件总线——最近 100 条</summary>
                 <div id="dev-tools-eventlog" class="dev-tools-log"></div>
             </details>
         `;
@@ -633,7 +633,7 @@ export class DevTools {
         el.innerHTML = history.map(h => {
             const t = new Date(h.time).toLocaleTimeString();
             return `<div class="dev-tools-log-row"><span class="dev-tools-log-time">${t}</span> ${this._esc(h.event)}</div>`;
-        }).join('') || '<div class="dev-tools-log-empty">No events yet.</div>';
+        }).join('') || '<div class="dev-tools-log-empty">暂无事件。</div>';
     }
 
     // ------------------------------------------------------------------
@@ -643,7 +643,7 @@ export class DevTools {
     _sectionLogPanel() {
         return `
             <details class="dev-tools-section">
-                <summary class="dev-tools-label">Console Log</summary>
+                <summary class="dev-tools-label">控制台日志</summary>
                 <div id="dev-tools-consolelog" class="dev-tools-log"></div>
             </details>
         `;
@@ -660,7 +660,7 @@ export class DevTools {
         el.innerHTML = rows.map(l => {
             const t = new Date(l.time).toLocaleTimeString();
             return `<div class="dev-tools-log-row dev-tools-log-${l.kind}"><span class="dev-tools-log-time">${t}</span> ${this._esc(l.text)}</div>`;
-        }).join('') || '<div class="dev-tools-log-empty">No logs yet.</div>';
+        }).join('') || '<div class="dev-tools-log-empty">暂无日志。</div>';
     }
 
     _esc(str) {

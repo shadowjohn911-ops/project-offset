@@ -31,8 +31,8 @@ export class SaveManager {
                 console.error('Failed to persist save data:', error);
                 eventBus.emit('SAVE_ERROR', error);
                 NotificationManager.push({
-                    title: 'Save Failed',
-                    body: 'Your progress could not be saved. Check available storage space.',
+                    title: '保存失败',
+                    body: '无法保存进度，请检查可用存储空间。',
                     kind: 'error',
                 });
             }

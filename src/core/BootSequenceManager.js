@@ -2,52 +2,52 @@ import { AudioController } from './AudioController.js';
 
 export const DEFAULT_BOOT_LINES = [
     { text: 'OFFSET', highlight: true },
-    { text: 'Investigation Operating Environment' },
+    { text: '调查操作系统' },
     { text: 'Build 1.0' },
     { text: '' },
-    { text: 'Initializing kernel...' },
-    { text: 'Mounting encrypted volumes...' },
-    { text: 'Loading forensic modules...' },
-    { text: 'Synchronizing investigation database...' },
-    { text: 'Authorizing operator...' },
-    { text: 'READY.', highlight: true },
+    { text: '正在初始化内核……' },
+    { text: '正在挂载加密卷……' },
+    { text: '正在加载取证模块……' },
+    { text: '正在同步调查数据库……' },
+    { text: '正在验证调查员身份……' },
+    { text: '就绪。', highlight: true },
 ];
 
 // Pre-landing hardware self-test lines
 export const PRE_LANDING_BOOT_LINES = [
-    { text: 'OFFSET TERMINAL SYSTEMS', highlight: true },
-    { text: 'Hardware Self-Test' },
+    { text: 'OFFSET 终端系统', highlight: true },
+    { text: '硬件自检' },
     { text: '' },
-    { text: 'Powering on...' },
-    { text: 'Checking memory integrity...' },
-    { text: 'Verifying secure boot signature...' },
-    { text: 'Loading environment shell...' },
-    { text: 'STANDBY.', highlight: true },
+    { text: '正在启动……' },
+    { text: '正在检查内存完整性……' },
+    { text: '正在验证安全启动签名……' },
+    { text: '正在加载系统界面……' },
+    { text: '待命。', highlight: true },
 ];
 
 // Case transition boot lines
 export const CASE_TRANSITION_BOOT_LINES = [
     { text: 'OFFSET', highlight: true },
-    { text: 'Case File Closed' },
+    { text: '案件已结案' },
     { text: '' },
-    { text: 'Archiving investigation record...' },
-    { text: 'Clearing active workspace...' },
-    { text: 'Loading next assignment...' },
-    { text: 'Synchronizing case data...' },
-    { text: 'READY.', highlight: true },
+    { text: '正在归档调查记录……' },
+    { text: '正在清理当前工作区……' },
+    { text: '正在加载下一项任务……' },
+    { text: '正在同步案件数据……' },
+    { text: '就绪。', highlight: true },
 ];
 
 // Build case transition boot lines with case titles
 export function buildCaseTransitionBootLines({ outgoingTitle, incomingTitle } = {}) {
     return [
         { text: 'OFFSET', highlight: true },
-        { text: outgoingTitle ? `Case File Closed: ${outgoingTitle}` : 'Case File Closed' },
+        { text: outgoingTitle ? `案件已结案: ${outgoingTitle}` : '案件已结案' },
         { text: '' },
-        { text: 'Archiving investigation record...' },
-        { text: 'Clearing active workspace...' },
-        { text: incomingTitle ? `Loading assignment: ${incomingTitle}...` : 'Loading next assignment...' },
-        { text: 'Synchronizing case data...' },
-        { text: 'READY.', highlight: true },
+        { text: '正在归档调查记录……' },
+        { text: '正在清理当前工作区……' },
+        { text: incomingTitle ? `正在加载任务： ${incomingTitle}...` : '正在加载下一项任务……' },
+        { text: '正在同步案件数据……' },
+        { text: '就绪。', highlight: true },
     ];
 }
 

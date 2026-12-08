@@ -20,9 +20,9 @@ export class NotesApp extends BaseApp {
         if (contentArea) {
             contentArea.classList.add('app-content-area--flex');
             const tabButtons = [
-                this._createTabBtn('theories', 'Theories'),
-                this._createTabBtn('passwords', 'Passwords'),
-                this._createTabBtn('timeline', 'Timeline Notes')
+                this._createTabBtn('theories', '推理假设'),
+                this._createTabBtn('passwords', '密码'),
+                this._createTabBtn('timeline', '时间线笔记')
             ].join('\n                            ');
             const template = TemplateLoader.getSync(NOTES_SHELL_TEMPLATE_PATH);
             contentArea.innerHTML = template
@@ -54,10 +54,10 @@ export class NotesApp extends BaseApp {
             editor.addEventListener('input', () => {
                 if (stateManager.get('os_settings')?.keypressClick !== false) AudioController.keyPress();
                 clearTimeout(saveTimeout);
-                if (status) status.textContent = "○ SAVING...";
+                if (status) status.textContent = "○ 正在保存……";
                 saveTimeout = setTimeout(() => {
                     this._saveCurrentTab();
-                    if (status) status.textContent = "● AUTO-SAVE ACTIVE";
+                    if (status) status.textContent = "● 自动保存已启用";
                 }, 500);
             });
         }
@@ -81,7 +81,7 @@ export class NotesApp extends BaseApp {
         const headerTitle = this.element.querySelector(`#notes-header-title-${this.id}`);
         if (editor && headerTitle) {
             editor.textContent = this.notes[tabId] || '';
-            headerTitle.textContent = `EDITING: ${tabId.toUpperCase()}`;
+            headerTitle.textContent = `正在编辑：${({theories:'推理假设',passwords:'密码',timeline:'时间线笔记'})[tabId] || tabId}`;
             this._updateTabStyles();
         }
     }

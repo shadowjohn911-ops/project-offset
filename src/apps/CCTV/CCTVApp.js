@@ -16,7 +16,7 @@ export class CCTVApp extends BaseApp {
         const contentArea = this.element.querySelector('.window-content');
         if (contentArea) {
             contentArea.classList.add('app-content-area--flex-layered');
-            const initialMessage = this.cameras.length ? 'SELECT A CAMERA TO INITIATE PLAYBACK' : 'NO FEEDS AVAILABLE';
+            const initialMessage = this.cameras.length ? '选择摄像头开始播放' : '暂无监控画面';
             const template = TemplateLoader.getSync(CCTV_SHELL_TEMPLATE_PATH);
             contentArea.innerHTML = template
                 .replaceAll('{{id}}', this.id)
@@ -68,7 +68,7 @@ export class CCTVApp extends BaseApp {
             feedTextEl.innerHTML = this.activeCam.clueText;
             screenEl.style.boxShadow = "inset 0 0 50px rgba(255,0,0,0.2)";
         } else {
-            feedTextEl.innerHTML = this.activeCam.normalText || "NO SIGNIFICANT ACTIVITY.";
+            feedTextEl.innerHTML = this.activeCam.normalText || "未发现显著活动。";
             screenEl.style.boxShadow = "none";
         }
     }

@@ -17,7 +17,7 @@ export class MessagesApp extends BaseApp {
         const contentArea = this.element.querySelector('.window-content');
         if (contentArea) {
             contentArea.classList.add('app-content-area--flex-layered');
-            const initialMessage = this.threads.length ? 'SELECT A COMMS THREAD TO REVIEW' : 'NO COMMS INTERCEPTED';
+            const initialMessage = this.threads.length ? '选择通信记录查看' : '未截获通信';
             const template = TemplateLoader.getSync(MESSAGES_SHELL_TEMPLATE_PATH);
             contentArea.innerHTML = template
                 .replaceAll('{{id}}', this.id)
@@ -67,7 +67,7 @@ export class MessagesApp extends BaseApp {
         readerEl.innerHTML = `
             <div style="padding: 15px 25px; border-bottom: 1px solid var(--border-subtle); background: rgba(0,0,0,0.8); flex-shrink: 0;">
                 <h3 style="margin: 0; color: var(--accent-blue); font-size: 16px;">${thread.contact}</h3>
-                <span style="font-size: 11px; color: var(--text-secondary);">STATUS: ENCRYPTED // INTERCEPTED</span>
+                <span style="font-size: 11px; color: var(--text-secondary);">状态：加密 // 已截获</span>
             </div>
             <div style="flex: 1; padding: 25px; overflow-y: auto; display: flex; flex-direction: column; animation: fadeIn 0.3s ease-out;">
                 ${chatHtml}

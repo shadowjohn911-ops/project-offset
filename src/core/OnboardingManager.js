@@ -3,79 +3,11 @@ import { AudioController } from './AudioController.js';
 import { FirebaseSync } from './FirebaseSync.js';
 
 const BRIEFING_PAGES = [
-    {
-        title: 'Welcome, Operator',
-        body: `
-            <p>You have been granted access to <strong>OFFSET</strong>, a
-            classified digital investigation environment used to process,
-            cross-reference, and resolve field cases from inside a single
-            secured workstation.</p>
-            <p>Every tool you need lives on this desktop. Nothing here is
-            decorative — every application is part of an active
-            investigation pipeline.</p>
-        `
-    },
-    {
-        title: 'Investigations & Evidence',
-        body: `
-            <p>Each assignment is a self-contained <strong>case file</strong>:
-            messages, media, testimony, and physical evidence, all loaded
-            into your workspace when the case begins.</p>
-            <ul>
-                <li>Review material inside each application at your own pace.</li>
-                <li>Bookmark anything relevant directly into the <strong>Locker</strong>
-                    for quick reference later.</li>
-                <li>Evidence and leads compound — details from early in a
-                    case often matter later.</li>
-            </ul>
-        `
-    },
-    {
-        title: 'Your Applications',
-        body: `
-            <p>Every case opens with the same starting toolkit:</p>
-            <ul>
-                <li><strong>Case Files</strong> — the official record for
-                    the assignment, and where most evidence is read.</li>
-                <li><strong>Messages</strong> — message threads between
-                    people connected to the case.</li>
-                <li><strong>Media Viewer</strong> — photos and other media
-                    pulled from the case.</li>
-                <li><strong>Locker</strong> — evidence you've bookmarked,
-                    logged automatically as you find it.</li>
-                <li><strong>Terminal</strong> — a real shell; run
-                    diagnostic and decryption commands. Type
-                    <strong>help</strong> inside it any time.</li>
-            </ul>
-            <p>Suspects, CCTV, Timeline, Investigation Map, Forensics,
-            Network Observer, Notes, and Archive unlock automatically as
-            you make progress — a new icon appears on the desktop with a
-            notification the moment each one becomes available.</p>
-        `
-    },
-    {
-        title: 'Submitting a Case',
-        body: `
-            <p>When you believe you've identified the responsible party and
-            the evidence that proves it, open <strong>Submit Report</strong>
-            and file your conclusion.</p>
-            <p>A correct submission closes the case, unlocks any tools it
-            grants, and clears you for the next assignment. An incorrect
-            submission simply lets you keep investigating — there is no
-            penalty for a wrong guess.</p>
-        `
-    },
-    {
-        title: 'If You Get Stuck',
-        body: `
-            <p>Every case can be solved with what's already in your
-            workspace. If you're stuck, open the <strong>Help System</strong>
-            from the system corner — it offers tiered hints, from a gentle
-            nudge to a direct pointer, without spoiling the full solution
-            unless you ask for it.</p>
-            <p>You're clear to begin. Good hunting, Operator.</p>
-        `
-    }
+    { title: '欢迎，调查员', body: `<p>你已获得 <strong>OFFSET</strong> 机密数字调查系统的访问权限，可在安全工作站内处理、交叉核对并侦破案件。</p><p>所有调查工具都位于桌面，每个应用都是调查流程的一部分。</p>` },
+    { title: '调查与证据', body: `<p>每项任务都有独立的<strong>案件档案</strong>，包含消息、媒体、证词和物证。</p><ul><li>按自己的节奏查阅各个应用中的资料。</li><li>将相关线索收藏到<strong>证据库</strong>，方便后续查阅。</li><li>注意交叉核对线索，早期发现可能在后续发挥作用。</li></ul>` },
+    { title: '调查工具', body: `<p>初始工具包括：</p><ul><li><strong>案件资料</strong>：查阅官方档案及证据。</li><li><strong>消息</strong>：查看案件相关人员的通信。</li><li><strong>媒体查看器</strong>：检查照片等媒体证据。</li><li><strong>证据库</strong>：查看已收藏的证据。</li><li><strong>系统终端</strong>：执行诊断及解密命令；输入 <strong>help</strong> 查看帮助。</li></ul><p>嫌疑人、监控录像、时间线、调查地图、取证实验室、网络观察器、调查笔记和档案将随进度自动解锁。</p>` },
+    { title: '提交案件报告', body: `<p>确认责任人及相关证据后，打开<strong>提交报告</strong>并提交结论。</p><p>正确提交将完成案件并解锁后续任务。错误提交不会扣分，你可以继续调查。</p>` },
+    { title: '遇到困难时', body: `<p>可以利用现有工作区中的资料解决案件。遇到困难时，从桌面角落打开<strong>调查指南</strong>获取分级提示。</p><p>准备就绪，祝调查顺利。</p>` }
 ];
 
 export class OnboardingManager {
@@ -162,7 +94,7 @@ export class OnboardingManager {
         }
 
         this.nextBtn.textContent = this._pageIndex === BRIEFING_PAGES.length - 1
-            ? 'Begin Investigation' : 'Next';
+            ? '开始调查' : '下一步';
 
         this.dotsEl.innerHTML = BRIEFING_PAGES
             .map((_, i) => `<span class="dot${i === this._pageIndex ? ' is-active' : ''}"></span>`)

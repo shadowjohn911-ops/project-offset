@@ -13,7 +13,7 @@ export class SubmitApp extends BaseApp {
         super.render();
         const contentArea = this.element.querySelector('.window-content');
         const suspects = dataLoader.getSuspects();
-        let suspectOptions = `<option value="">-- Select Target --</option>`;
+        let suspectOptions = `<option value="">-- 选择责任人 --</option>`;
         suspects.forEach(s => {
             suspectOptions += `<option value="${s.id}">${s.name} (${s.role})</option>`;
         });
@@ -24,7 +24,7 @@ export class SubmitApp extends BaseApp {
             const caseData = stateManager.get('caseData');
             const ownItems = (dataLoader.getEvidence() || [])
                 .filter(e => !e.requiredFlag || stateManager.hasFlag(e.requiredFlag))
-                .map(e => ({ id: e.id, title: e.title, group: 'This Case' }));
+                .map(e => ({ id: e.id, title: e.title, group: '本案' }));
             const crossItems = caseData?.showCrossCaseArchive
                 ? stateManager.getCrossCaseEvidencePool().map(e => ({ id: e.id, title: e.title, group: e.sourceCaseTitle }))
                 : [];
@@ -49,16 +49,16 @@ export class SubmitApp extends BaseApp {
             `).join('');
             evidenceFieldHtml = `
                 <div class="form-group">
-                    <label class="form-label">Supporting Evidence (select all that apply)</label>
+                    <label class="form-label">支持证据（请选择所有适用项）</label>
                     <div style="max-height: 220px; overflow-y: auto; border: 1px solid var(--border-subtle); padding: 8px 10px;">
-                        ${checkboxes || '<div style="color: var(--text-muted); font-size: 12px;">No evidence available.</div>'}
+                        ${checkboxes || '<div style="color: var(--text-muted); font-size: 12px;">暂无证据。</div>'}
                     </div>
                 </div>
             `;
         } else {
             // Build Evidence Options (Only show evidence the player has actually unlocked)
             const evidence = dataLoader.getEvidence();
-            let evidenceOptions = `<option value="">-- Select Proof --</option>`;
+            let evidenceOptions = `<option value="">-- 选择证据 --</option>`;
             evidence.forEach(e => {
                 const isLocked = e.requiredFlag && !stateManager.hasFlag(e.requiredFlag);
                 if (!isLocked) {
@@ -67,7 +67,7 @@ export class SubmitApp extends BaseApp {
             });
             evidenceFieldHtml = `
                 <div class="form-group">
-                    <label class="form-label">Supporting Evidence</label>
+                    <label class="form-label">支持证据</label>
                     <select class="os-select" id="select-evidence-${this.id}">
                         ${evidenceOptions}
                     </select>
@@ -102,7 +102,7 @@ export class SubmitApp extends BaseApp {
                 ? (!selectedSuspect || selectedEvidenceIds.length === 0)
                 : (!selectedSuspect || !selectedEvidence);
             if (missingParams) {
-                resultDiv.textContent = "ERR: Incomplete parameters.";
+                resultDiv.textContent = "ERR：参数不完整。";
                 resultDiv.style.color = "var(--status-error)";
                 resultDiv.classList.remove('hidden');
                 return;
@@ -122,7 +122,7 @@ export class SubmitApp extends BaseApp {
                     let successHTML = `${solution.successMessage}`;
                     if (solution.nextCase) {
                         const isCampaignEnd = solution.nextCase === 'END_OF_CAMPAIGN';
-                        successHTML += `\n\n<button class="os-button" id="btn-next-case" style="width: 100%;">${isCampaignEnd ? 'CLOSE OUT OPERATION' : 'INITIALIZE NEXT DOSSIER'}</button>`;
+                        successHTML += `\n\n<button class="os-button" id="btn-next-case" style="width: 100%;">${isCampaignEnd ? '结束调查行动' : '启动下一案件'}</button>`;
                     }
                     resultDiv.innerHTML = successHTML;
                     resultDiv.style.color = "var(--status-success)";
@@ -139,7 +139,7 @@ export class SubmitApp extends BaseApp {
                     }
                 }, 800);
             } else {
-                resultDiv.textContent = "ERR: Causality mismatch. Logic rejected by system.";
+                resultDiv.textContent = "ERR：因果链不匹配，系统拒绝该结论。";
                 resultDiv.style.color = "var(--status-error)";
                 resultDiv.classList.remove('hidden');
             }

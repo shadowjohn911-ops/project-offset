@@ -13,7 +13,7 @@ export class DevToolsAuth {
         static async promptAndVerify() {
         if (this.isSessionAuthed()) return true;
 
-        const attempt = prompt('Dev Tools password:');
+        const attempt = prompt('开发者工具密码：');
         if (attempt === null) return false; 
 
         try {
@@ -24,7 +24,7 @@ export class DevToolsAuth {
             });
 
             if (res.status === 429) {
-                alert('Too many attempts. Try again later.');
+                alert('尝试次数过多，请稍后再试。');
                 return false;
             }
 
@@ -34,13 +34,13 @@ export class DevToolsAuth {
                 return true;
             }
             if (!res.ok) {
-                alert('Dev Tools is not available right now (server check failed or not configured yet). See DEVTOOLS_SETUP.md.');
+                alert('开发者工具暂不可用（服务器验证失败或尚未配置）。请参阅 DEVTOOLS_SETUP.md。');
                 return false;
             }
-            alert('Incorrect password.');
+            alert('密码错误。');
             return false;
         } catch (err) {
-            alert('Dev Tools is not available right now (could not reach the server). See DEVTOOLS_SETUP.md.');
+            alert('开发者工具暂不可用（无法连接服务器）。请参阅 DEVTOOLS_SETUP.md。');
             return false;
         }
     }

@@ -16,7 +16,7 @@ export class ArchiveApp extends BaseApp {
         const contentArea = this.element.querySelector('.window-content');
         if (contentArea) {
             contentArea.classList.add('app-content-area--reset');
-            const initialMessage = this.records.length ? 'SELECT AN ARCHIVED RECORD FROM THE SIDEBAR TO REVIEW.' : 'ARCHIVE DATABASE IS EMPTY.';
+            const initialMessage = this.records.length ? '从侧栏选择档案查阅。' : '档案数据库为空。';
             const template = TemplateLoader.getSync(ARCHIVE_SHELL_TEMPLATE_PATH);
             contentArea.innerHTML = template
                 .replaceAll('{{id}}', this.id)
@@ -47,7 +47,7 @@ export class ArchiveApp extends BaseApp {
             const isActive = this.activeRecord && this.activeRecord.id === rec.id;
             const item = this._renderListItem({
                 active: isActive,
-                innerHtml: `<div style="color: ${isActive ? 'var(--accent-blue)' : 'var(--text-primary)'}; font-weight: bold; font-size: 13px;">${rec.title}</div><div style="font-size: 10px; color: var(--status-success); margin-top: 4px;">${rec.status}</div>`,
+                innerHtml: `<div style="color: ${isActive ? 'var(--accent-blue)' : 'var(--text-primary)'}; font-weight: bold; font-size: 13px;">${rec.title}</div><div style="font-size: 10px; color: var(--status-success); margin-top: 4px;">${({FILED:'已备案',REFERENCE:'参考',ARCHIVED:'已归档',RECOVERED:'已恢复'})[rec.status] || rec.status}</div>`,
                 onClick: () => {
                     this._loadRecord(rec);
                     this._renderList(data);
@@ -63,11 +63,11 @@ export class ArchiveApp extends BaseApp {
         viewport.innerHTML = `
             <div style="animation: fadeIn 0.3s ease-out; display: flex; flex-direction: column; gap: 20px; max-width: 700px;">
                 <div>
-                    <div style="font-size: 11px; color: var(--status-success); text-transform: uppercase; margin-bottom: 5px;">${rec.status} // ${rec.date}</div>
+                    <div style="font-size: 11px; color: var(--status-success); text-transform: uppercase; margin-bottom: 5px;">${({FILED:'已备案',REFERENCE:'参考',ARCHIVED:'已归档',RECOVERED:'已恢复'})[rec.status] || rec.status} // ${rec.date}</div>
                     <h2 style="color: var(--accent-blue); margin: 0 0 15px 0; font-size: 22px;">${rec.title}</h2>
                 </div>
                 <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-subtle); padding: 20px; font-size: 14px; line-height: 1.6; color: var(--text-primary);">
-                    <span style="color: var(--text-secondary); font-size: 11px; display: block; margin-bottom: 8px;">CASE SUMMARY:</span>
+                    <span style="color: var(--text-secondary); font-size: 11px; display: block; margin-bottom: 8px;">案件摘要：</span>
                     ${rec.summary}
                 </div>
                 <div style="background: rgba(0, 195, 255, 0.03); border-left: 3px solid var(--accent-blue); padding: 15px; font-size: 12px; line-height: 1.5; color: var(--text-secondary);">
@@ -75,7 +75,7 @@ export class ArchiveApp extends BaseApp {
                 </div>
                 ${(rec.relatedTo && rec.relatedTo.length) ? `
                 <div>
-                    <span style="color: var(--text-secondary); font-size: 11px; display: block; margin-bottom: 8px;">RELATED RECORDS:</span>
+                    <span style="color: var(--text-secondary); font-size: 11px; display: block; margin-bottom: 8px;">相关记录：</span>
                     <div id="archive-related-${this.id}" style="display: flex; flex-direction: column; gap: 6px;">
                         ${rec.relatedTo.map(relId => {
                             const relRec = this.records.find(r => r.id === relId);

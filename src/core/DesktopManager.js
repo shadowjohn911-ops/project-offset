@@ -11,14 +11,14 @@ const ICON_W = 84;
 const ICON_H = 92;
 
 export const WALLPAPERS = [
-    { id: 'blueprint', name: 'Blueprint', file: 'blueprint.jpg' },
-    { id: 'satellite', name: 'Satellite Earth', file: 'satellite.jpg' },
-    { id: 'worldmap', name: 'World Map', file: 'worldmap.jpg' },
-    { id: 'grid', name: 'Digital Grid', file: 'grid.jpg' },
-    { id: 'circuit', name: 'Circuit Board', file: 'circuit.jpg' },
-    { id: 'board', name: 'Investigation Board', file: 'board.jpg' },
-    { id: 'govmin', name: 'Government Minimal', file: 'govmin.jpg' },
-    { id: 'abstract', name: 'Abstract Dark', file: 'abstract.jpg' }
+    { id: 'blueprint', name: '蓝图', file: 'blueprint.jpg' },
+    { id: 'satellite', name: '地球卫星图', file: 'satellite.jpg' },
+    { id: 'worldmap', name: '世界地图', file: 'worldmap.jpg' },
+    { id: 'grid', name: '数字网格', file: 'grid.jpg' },
+    { id: 'circuit', name: '电路板', file: 'circuit.jpg' },
+    { id: 'board', name: '调查板', file: 'board.jpg' },
+    { id: 'govmin', name: '政务极简', file: 'govmin.jpg' },
+    { id: 'abstract', name: '深色抽象', file: 'abstract.jpg' }
 ];
 
 const WALLPAPER_DIR = 'assets/wallpapers/';
@@ -60,7 +60,7 @@ export class DesktopManager {
         
         note.innerHTML = `
             <div class="sticky-header" style="background: var(--bg-surface); padding: 4px 8px; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; cursor: move; font-weight: bold; font-size: 10px; color: var(--accent-blue);">
-                <span>📌 ${title || 'STICKY NOTE'}</span>
+                <span>📌 ${title || '便签'}</span>
                 <button class="sticky-close-btn" style="background: none; border: none; color: var(--text-secondary); cursor: pointer; font-size: 12px; font-weight: bold;">✕</button>
             </div>
             <div class="sticky-body" style="padding: 10px; white-space: pre-wrap; word-break: break-word; line-height: 1.4;">${text}</div>
