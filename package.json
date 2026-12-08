@@ -10,7 +10,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node test/smoke.mjs && node test/session_qa.mjs && node test/onboarding_and_case_switch.mjs && node test/desktop_icon_overlap.mjs && node test/bugfix_regression.mjs && node test/engine_upgrade_regression.mjs"
+    "test": "node --test test/acceptance.test.mjs",
+    "test:browser": "node test/browser-smoke.mjs"
   },
   "keywords": [],
   "author": "",
