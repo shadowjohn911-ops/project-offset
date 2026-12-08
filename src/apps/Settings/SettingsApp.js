@@ -69,29 +69,29 @@ export class SettingsApp extends BaseApp {
 
     _dataManagementHtml() {
         return `
-            ${this._row('EXPORT SAVE DATA', 'Download a backup of your current campaign progress.',
-                '<button id="btn-export-save" class="sys-button">Export .json</button>')}
-            ${this._row('IMPORT SAVE DATA', 'Restore your campaign progress from a backup file. This will restart the OS.',
-                '<div><input type="file" id="import-save-file" accept=".json" style="display:none;"><button id="btn-import-save" class="sys-button">Import .json</button></div>')}
+            ${this._row('导出存档', '下载当前调查进度的备份。',
+                '<button id="btn-export-save" class="sys-button">导出 .json</button>')}
+            ${this._row('导入存档', '从备份恢复调查进度，系统将重新启动。',
+                '<div><input type="file" id="import-save-file" accept=".json" style="display:none;"><button id="btn-import-save" class="sys-button">导入 .json</button></div>')}
         `;
     }
 
     _preferencesHtml() {
         const volPercent = Math.round((this.settings.soundVolume ?? 0.8) * 100);
         return `
-            ${this._row('AUDIO SYNTHESIS', 'Enable or mute interface click and alert audio cues.',
+            ${this._row('系统音效', '启用或关闭界面点击声及提醒音。',
                 `<input type="checkbox" id="set-sound-${this.id}" ${this.settings.soundEnabled ? 'checked' : ''} class="settings-check">`)}
-            ${this._row('SYNTHESIS VOLUME', 'Adjust master audio volume for all OS sound effects.',
+            ${this._row('音效音量', '调整系统音效的总音量。',
                 `<input type="range" id="set-vol-${this.id}" min="0" max="100" value="${volPercent}" style="width: 100px;">`)}
-            ${this._row('AMBIENT WORKSTATION HUM', 'Procedural low-frequency 55Hz workstation audio hum.',
+            ${this._row('工作站环境音', '模拟 55Hz 低频工作站运行声音。',
                 `<input type="checkbox" id="set-ambient-${this.id}" ${this.settings.ambientHum ? 'checked' : ''} class="settings-check">`)}
-            ${this._row('KEYBOARD CLICK AUDIO', 'Tactile audio clicks when typing in Terminal or Notes.',
+            ${this._row('键盘音效', '在终端或笔记中输入时播放按键音。',
                 `<input type="checkbox" id="set-keyclick-${this.id}" ${this.settings.keypressClick !== false ? 'checked' : ''} class="settings-check">`)}
-            ${this._row('CRT SCANLINE OVERLAY', 'Apply hardware-accurate scanline visual filter to the desktop.',
+            ${this._row('CRT 扫描线', '为桌面添加 CRT 扫描线滤镜。',
                 `<input type="checkbox" id="set-crt-${this.id}" ${this.settings.crtMode ? 'checked' : ''} class="settings-check">`)}
-            ${this._row('CRT SCREEN CURVATURE', 'Simulate vintage phosphor CRT monitor glass distortion.',
+            ${this._row('CRT 屏幕曲率', '模拟复古 CRT 显示器的玻璃曲面效果。',
                 `<input type="checkbox" id="set-curvature-${this.id}" ${this.settings.crtCurvature ? 'checked' : ''} class="settings-check">`)}
-            ${this._row('WINDOW ANIMATIONS', 'Enable window transition fades and glowing environmental highlights.',
+            ${this._row('窗口动画', '启用窗口淡入淡出及环境发光效果。',
                 `<input type="checkbox" id="set-anim-${this.id}" ${this.settings.animations ? 'checked' : ''} class="settings-check">`)}
         `;
     }
@@ -109,25 +109,25 @@ export class SettingsApp extends BaseApp {
         `).join('');
 
         return `
-            <div class="settings-row-title" style="margin-bottom: 4px;">WALLPAPER</div>
+            <div class="settings-row-title" style="margin-bottom: 4px;">壁纸</div>
             <div class="wallpaper-grid" id="wallpaper-grid-${this.id}">${swatches}</div>
-            ${this._row('DESKTOP GRID', 'Toggle icon grid-snapping on the desktop.',
+            ${this._row('桌面网格', '启用或关闭图标自动对齐网格。',
                 `<input type="checkbox" id="set-grid-${this.id}" ${gridOn ? 'checked' : ''} class="settings-check">`)}
-            ${this._row('OS COLOR PALETTE', 'Select visual theme for OS window chrome and terminal accents.',
+            ${this._row('系统配色', '选择窗口及终端配色主题。',
                 `<select id="set-theme-${this.id}" class="sys-button" style="padding: 4px 8px;">
-                    <option value="default" ${currentTheme === 'default' ? 'selected' : ''}>Default Dark Blue</option>
-                    <option value="amber-crt" ${currentTheme === 'amber-crt' ? 'selected' : ''}>Amber CRT Phosphor</option>
-                    <option value="matrix-green" ${currentTheme === 'matrix-green' ? 'selected' : ''}>Matrix Green Phosphor</option>
-                    <option value="cyberpunk" ${currentTheme === 'cyberpunk' ? 'selected' : ''}>Cyberpunk Neon</option>
-                    <option value="slate" ${currentTheme === 'slate' ? 'selected' : ''}>Slate Minimal</option>
+                    <option value="default" ${currentTheme === 'default' ? 'selected' : ''}>默认深蓝</option>
+                    <option value="amber-crt" ${currentTheme === 'amber-crt' ? 'selected' : ''}>琥珀色 CRT</option>
+                    <option value="matrix-green" ${currentTheme === 'matrix-green' ? 'selected' : ''}>矩阵绿</option>
+                    <option value="cyberpunk" ${currentTheme === 'cyberpunk' ? 'selected' : ''}>赛博朋克霓虹</option>
+                    <option value="slate" ${currentTheme === 'slate' ? 'selected' : ''}>极简灰</option>
                 </select>`)}
-            ${this._row('INTERFACE FONT SCALE', 'Scale font size across Case Files, Notes, and OS text.',
+            ${this._row('界面字体缩放', '调整案件资料、笔记及系统文字字号。',
                 `<select id="set-fontscale-${this.id}" class="sys-button" style="padding: 4px 8px;">
-                    <option value="100" ${currentFontScale == 100 ? 'selected' : ''}>100% (Standard)</option>
-                    <option value="115" ${currentFontScale == 115 ? 'selected' : ''}>115% (Medium)</option>
-                    <option value="130" ${currentFontScale == 130 ? 'selected' : ''}>130% (Large)</option>
+                    <option value="100" ${currentFontScale == 100 ? 'selected' : ''}>100%（标准）</option>
+                    <option value="115" ${currentFontScale == 115 ? 'selected' : ''}>115%（中号）</option>
+                    <option value="130" ${currentFontScale == 130 ? 'selected' : ''}>130%（大号）</option>
                 </select>`)}
-            <div class="settings-row-title" style="margin-top: 15px; margin-bottom: 4px;">DATA MANAGEMENT</div>
+            <div class="settings-row-title" style="margin-top: 15px; margin-bottom: 4px;">数据管理</div>
             ${this._dataManagementHtml()}
         `;
     }
@@ -148,7 +148,7 @@ export class SettingsApp extends BaseApp {
         }).join('');
 
         return `
-            <div style="margin-bottom: 12px; font-weight: bold; color: var(--accent-blue); letter-spacing: 1px;">OPERATOR ACCOMPLISHMENTS (${unlocked.length} / ${ACHIEVEMENTS.length})</div>
+            <div style="margin-bottom: 12px; font-weight: bold; color: var(--accent-blue); letter-spacing: 1px;">调查员成就 (${unlocked.length} / ${ACHIEVEMENTS.length})</div>
             <div style="display: flex; flex-direction: column; gap: 8px;">
                 ${badgeCards}
             </div>
@@ -173,7 +173,7 @@ export class SettingsApp extends BaseApp {
         if (btnExport) {
             btnExport.addEventListener('click', () => {
                 const data = localStorage.getItem('offset_save_data');
-                if (!data) return alert('No save data found!');
+                if (!data) return alert('未找到存档！');
                 const blob = new Blob([data], {type: 'application/json'});
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
@@ -195,10 +195,10 @@ export class SettingsApp extends BaseApp {
                         const parsed = JSON.parse(e.target.result);
                         if (!parsed || typeof parsed !== 'object') throw new Error();
                         localStorage.setItem('offset_save_data', e.target.result);
-                        alert('Save data restored successfully. The OS will now reboot.');
+                        alert('存档恢复成功，系统即将重启。');
                         location.reload();
                     } catch (err) {
-                        alert('Invalid save file format.');
+                        alert('存档文件格式无效。');
                         fileImport.value = '';
                     }
                 };

@@ -11,14 +11,14 @@ const ICON_W = 84;
 const ICON_H = 92;
 
 export const WALLPAPERS = [
-    { id: 'blueprint', name: 'Blueprint', file: 'blueprint.jpg' },
-    { id: 'satellite', name: 'Satellite Earth', file: 'satellite.jpg' },
-    { id: 'worldmap', name: 'World Map', file: 'worldmap.jpg' },
-    { id: 'grid', name: 'Digital Grid', file: 'grid.jpg' },
-    { id: 'circuit', name: 'Circuit Board', file: 'circuit.jpg' },
-    { id: 'board', name: 'Investigation Board', file: 'board.jpg' },
-    { id: 'govmin', name: 'Government Minimal', file: 'govmin.jpg' },
-    { id: 'abstract', name: 'Abstract Dark', file: 'abstract.jpg' }
+    { id: 'blueprint', name: '蓝图', file: 'blueprint.jpg' },
+    { id: 'satellite', name: '地球卫星图', file: 'satellite.jpg' },
+    { id: 'worldmap', name: '世界地图', file: 'worldmap.jpg' },
+    { id: 'grid', name: '数字网格', file: 'grid.jpg' },
+    { id: 'circuit', name: '电路板', file: 'circuit.jpg' },
+    { id: 'board', name: '调查板', file: 'board.jpg' },
+    { id: 'govmin', name: '政务极简', file: 'govmin.jpg' },
+    { id: 'abstract', name: '深色抽象', file: 'abstract.jpg' }
 ];
 
 const WALLPAPER_DIR = 'assets/wallpapers/';

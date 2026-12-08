@@ -8,16 +8,16 @@ import { TemplateLoader } from '../../services/TemplateLoader.js';
 const TERMINAL_SHELL_TEMPLATE_PATH = 'src/apps/Terminal/TerminalApp.html';
 
 const COMMAND_HELP = {
-    help: { usage: 'help [command]', desc: 'List every available command, or show detailed usage for one command.', category: 'Shell' },
-    ls: { usage: 'ls', desc: 'List files in the current case directory, with lock status.', category: 'Shell' },
-    clear: { usage: 'clear', desc: 'Clear the terminal output.', category: 'Shell' },
-    scan: { usage: 'scan [target]', desc: 'Scan an IP, MAC address, or entity identifier for metadata.', category: 'Shell' },
-    unzip: { usage: 'unzip [file]', desc: 'Extract a compressed archive found via ls.', category: 'Shell' },
-    decrypt: { usage: 'decrypt [file] [password]', desc: 'Decrypt a locked file listed by ls. The password is recovered from case evidence.', category: 'Investigation' },
-    trace: { usage: 'trace [reference-id]', desc: 'Trace a wire transfer, macro registration, or relay back to its origin. The reference id turns up in case evidence.', category: 'Investigation' },
-    netstat: { usage: 'netstat [flag]', desc: 'Inspect active network connections and external routing state.', category: 'Investigation' },
-    archive: { usage: 'archive query --manifest [id]', desc: 'Query the records archive for a manifest by id.', category: 'Investigation' },
-    mapresolve: { usage: 'mapresolve [code]', desc: 'Resolve a route or location code against mapping data.', category: 'Investigation' }
+    help: { usage: 'help [command]', desc: '列出所有可用命令，或查看指定命令的详细用法。', category: 'Shell' },
+    ls: { usage: 'ls', desc: '列出当前案件目录文件及锁定状态。', category: 'Shell' },
+    clear: { usage: 'clear', desc: '清除终端输出。', category: 'Shell' },
+    scan: { usage: 'scan [target]', desc: '扫描 IP、MAC 地址或实体标识符以获取元数据。', category: 'Shell' },
+    unzip: { usage: 'unzip [file]', desc: '解压通过 ls 找到的归档文件。', category: 'Shell' },
+    decrypt: { usage: 'decrypt [file] [password]', desc: '解密 ls 列出的锁定文件。密码可从案件证据中查找。', category: 'Investigation' },
+    trace: { usage: 'trace [reference-id]', desc: '追踪转账、宏注册或中继的来源。参考编号可在案件证据中找到。', category: 'Investigation' },
+    netstat: { usage: 'netstat [flag]', desc: '检查活动网络连接和外部路由状态。', category: 'Investigation' },
+    archive: { usage: 'archive query --manifest [id]', desc: '按编号在记录档案中查询清单。', category: 'Investigation' },
+    mapresolve: { usage: 'mapresolve [code]', desc: '根据地图数据解析路线或位置代码。', category: 'Investigation' }
 };
 
 export class TerminalApp extends BaseApp {
@@ -28,8 +28,8 @@ export class TerminalApp extends BaseApp {
         this.scanData = caseData?.terminalScans || {};
         this.outputHistory = [
             "KestrelOS SECURE KERNEL v4.1.0",
-            "Establishing encrypted handshake... SUCCESS.",
-            "Type 'help' for a list of available commands."
+            "建立加密握手…… SUCCESS（成功）。",
+            "输入 'help' 查看可用命令。"
         ];
 
         const operatorName = stateManager.get('operator_name');
@@ -154,7 +154,7 @@ export class TerminalApp extends BaseApp {
             case 'ls':
                 const files = Object.keys(this.fileSystem);
                 if (files.length === 0) {
-                    this.outputHistory.push("Directory is empty.");
+                    this.outputHistory.push("目录为空。");
                 } else {
                     files.forEach(f => {
                         const fileObj = this.fileSystem[f];
@@ -167,23 +167,23 @@ export class TerminalApp extends BaseApp {
             case 'scan':
                 const target = args[1];
                 if (!target) {
-                    this.outputHistory.push("Usage: scan [target-ip-or-id]");
+                    this.outputHistory.push("用法：scan [target-ip-or-id]");
                 } else if (this.scanData[target]) {
-                    this.outputHistory.push(`Scanning ${target}...`);
+                    this.outputHistory.push(`正在扫描 ${target}……`);
                     this.outputHistory.push(this.scanData[target]);
                 } else {
-                    this.outputHistory.push(`Scanning ${target}... No actionable telemetry found.`);
+                    this.outputHistory.push(`正在扫描 ${target}……未发现可用遥测信息。`);
                 }
                 break;
             default:
-                this.outputHistory.push(`Command not recognized: '${cmd}'. Type 'help' for available commands.`);
+                this.outputHistory.push(`无法识别命令：'${cmd}'。输入 'help' 查看可用命令。`);
                 break;
         }
     }
 
     _showAllCommands() {
-        this.outputHistory.push({ type: 'header', text: 'AVAILABLE COMMANDS' });
-        this.outputHistory.push({ type: 'muted', text: 'Type "help <command>" for detailed usage and examples.' });
+        this.outputHistory.push({ type: 'header', text: '可用命令' });
+        this.outputHistory.push({ type: 'muted', text: '输入 "help <command>" 查看详细用法和示例。' });
         Object.entries(COMMAND_HELP).forEach(([cmd, meta]) => {
             this.outputHistory.push({ type: 'cmd', cmd: meta.usage.padEnd(24), desc: meta.desc });
         });
@@ -192,11 +192,11 @@ export class TerminalApp extends BaseApp {
     _showCommandHelp(cmdName) {
         const meta = COMMAND_HELP[cmdName];
         if (!meta) {
-            this.outputHistory.push(`No detailed help for '${cmdName}'. Type 'help' to list commands.`);
+            this.outputHistory.push(`没有 '${cmdName}' 的详细帮助。输入 'help' 列出命令。`);
             return;
         }
-        this.outputHistory.push({ type: 'header', text: `HELP: ${cmdName.toUpperCase()}` });
-        this.outputHistory.push({ type: 'cmd', cmd: `Usage: ${meta.usage}` });
+        this.outputHistory.push({ type: 'header', text: `帮助：${cmdName.toUpperCase()}` });
+        this.outputHistory.push({ type: 'cmd', cmd: `用法：${meta.usage}` });
         this.outputHistory.push({ type: 'muted', text: meta.desc });
     }
 
@@ -210,7 +210,7 @@ export class TerminalApp extends BaseApp {
         if (puzzle.successOutput) {
             this.outputHistory.push(puzzle.successOutput);
         } else {
-            this.outputHistory.push("Command accepted. Decrypting payload... Done.");
+            this.outputHistory.push("命令已接受。正在解密……完成。");
         }
         eventBus.emit('TERMINAL_DECRYPT_SUCCESS', { puzzleId: puzzle.id });
     }
